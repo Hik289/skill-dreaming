@@ -18,7 +18,7 @@ Pull requests capture more than code changes. They reveal how features fit into 
 
 ## 🔥 News
 
-- **[2026-12-02] 🚀 Skill Dreaming now runs inside any app.** Coding agents, IDE extensions, review bots, CI services, and internal developer platforms can now learn repository skills from the pull requests a team has already merged. The new adapter in [`skill_dream_adapter/`](skill_dream_adapter/README.md) ranks merged pull requests to find the kinds of work the team repeats, distills a new skill only after at least two pull requests show the same procedure, aligns each proposal with the learned skills through the seven operations, and publishes approved skills to the repository as a draft pull request for the team to review. Every session the application starts can then receive the learned skills as context or as a plugin folder. The replay and verified-learning code is unchanged.
+- **[2026-12-02] 🚀 Recent commit: Skill Dreaming now runs inside any app.** Coding agents, IDE extensions, review bots, CI services, and internal developer platforms can now learn repository skills from the pull requests a team has already merged. The new adapter in [`recent_commit/`](recent_commit), `skill_dream_adapter`, ranks merged pull requests to find the kinds of work the team repeats, distills a new skill only after at least two pull requests show the same procedure, aligns each proposal with the learned skills through the seven operations, and publishes approved skills to the repository as a draft pull request for the team to review. Every session the application starts can then receive the learned skills as context or as a plugin folder. The replay and verified-learning code is unchanged.
 
   ```python
   from skill_dream_adapter import CommandModel, GitHubCLI, GitHubPublisher, SkillDreaming
@@ -40,7 +40,7 @@ Pull requests capture more than code changes. They reveal how features fit into 
   context = dreaming.deliver(repo).context
   ```
 
-  The application supplies where pull requests come from (GitHub through `gh`, or any review system through JSON), the model that reads them (a function, a command-line agent, or the Anthropic API), and, optionally, how approved skills are published. Applications written in other languages can follow the same steps through `python -m skill_dream_adapter`, which prints JSON. See [skill_dream_adapter/README.md](skill_dream_adapter/README.md).
+  The application supplies where pull requests come from (GitHub through `gh`, or any review system through JSON), the model that reads them (a function, a command-line agent, or the Anthropic API), and, optionally, how approved skills are published. Install it with `pip install ./recent_commit`. Applications written in other languages can follow the same steps through `python -m skill_dream_adapter`, which prints JSON. See [recent_commit/README.md](recent_commit/README.md).
 
 ## Workflow
 
@@ -93,7 +93,7 @@ Use [.env.example](.env.example) and [configs/agent.example.json](configs/agent.
 | `skill_dream/skill_context.py` | Source-date filtering, conflict handling, and context-limited skill injection |
 | `skill_dream/workflow.py` | Candidate construction and verification, maintenance planning, and bounded repair |
 | `skill_dream/pipeline.py` | Sequential task replay, patch evaluation, and outcome recording |
-| `skill_dream_adapter/` | Adapter that learns skills from merged pull requests inside any application |
+| `recent_commit/` | Recent commit: the `skill_dream_adapter` package, which learns skills from merged pull requests inside any application |
 | `verified_a2_driver.py`, `verified_a2_driver_sonnet.py` | SWE-bench Verified patch generation with separate local skill pools |
 | `verified_external_driver.py` | Method-inspired retrieval adapters, not official method implementations |
 | `verified_eval.py`, `verified_eval_iso.py` | Wrappers for the official SWE-bench Verified evaluation harness |

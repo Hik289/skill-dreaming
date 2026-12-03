@@ -1,8 +1,8 @@
-# Skill Dreaming Adapter
+# Skill Dreaming adapter (recent commit)
 
 `skill_dream_adapter` brings Skill Dreaming into any application that works with Git repositories: coding agents, IDE extensions, review bots, CI services, chat assistants, or internal developer platforms. It learns repository skills from the pull requests a team has already merged, keeps them as reviewed files in the repository, and hands them to every session the application starts.
 
-The adapter uses only the Python standard library. The GitHub source and publisher call the `gh` and `git` command-line tools, and the optional Anthropic model uses the `anthropic` package that Skill Dreaming already installs.
+The adapter uses only the Python standard library. The GitHub source and publisher call the `gh` and `git` command-line tools, and the optional Anthropic model uses the `anthropic` package.
 
 ## How It Works
 
@@ -14,6 +14,15 @@ The adapter uses only the Python standard library. The GitHub source and publish
 6. **Review and publish.** A person edits, accepts, or rejects drafts; a rejected draft is remembered and never proposed again. The accepted drafts of a repository go out together as one draft pull request with the skill files, their records, archived versions, and an operations log. The active pool is bounded (200 skills by default); over the limit, the least useful learned skills are archived in the same pull request.
 7. **Follow.** The adapter watches each published pull request. A merge marks its skills merged, and a pull request closed without a merge returns its drafts for review. The team's review is the gate: the adapter never marks a pull request ready and never merges it.
 8. **Deliver.** Each session receives the learned skills of the folders it works in, either as a context section within a character budget (the team's own skills first, then the most confident and newest learned ones) or as a plugin folder. Skills whose paths no longer exist are left out, and drafts are never delivered.
+
+## Install
+
+```bash
+pip install ./recent_commit
+pip install "./recent_commit[anthropic]"
+```
+
+The base install has no dependencies. The `anthropic` extra adds the client that `AnthropicModel` uses.
 
 ## Quick Start
 
@@ -95,6 +104,14 @@ Other commands are `status`, `edit`, `reject`, `number`, `check`, `schedule`, `l
 | `.skill-dreaming/.claude-plugin/plugin.json` | Makes the folder a plugin folder for agents that load one |
 
 Skills in `.claude/skills/`, or in any other folder listed in `Layout.team`, belong to the team. The adapter reads their names so that it never proposes them again and never changes them.
+
+## Tests
+
+```bash
+python -m unittest discover -s recent_commit/tests -v
+```
+
+The tests run offline. They replay recorded `gh` output, use a local bare repository as the GitHub remote, and never call a model provider.
 
 ## Safety
 

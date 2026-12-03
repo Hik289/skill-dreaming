@@ -9,6 +9,10 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from skill_dream_adapter import (BatchState, FolderPublisher, GitHubCLI, GitHubPublisher, Layout, Limits, Op, Opened,
                                  Project, PublishRequest, RunUnderway, SkillDreaming, SkillRecord, StaticPullRequests,
                                  Status, Unavailable)
@@ -18,8 +22,6 @@ from skill_dream_adapter.prompts import parse_groups, parse_proposals
 from skill_dream_adapter.records import Group, Proposal, Run, dump
 from skill_dream_adapter.shell import Result, Runner
 from skill_dream_adapter.sources import epoch, iso
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def day(number, hour=12):
