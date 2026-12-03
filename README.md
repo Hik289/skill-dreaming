@@ -10,6 +10,34 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+">
 </p>
 
+## 🔥 News
+
+- **[2026-12-02] 🚀 Skill Dreaming now runs inside any app.** Coding agents, IDE extensions, review bots, CI services, and internal developer platforms can now learn repository skills from the pull requests a team has already merged. The new adapter in [`skill_dream_adapter/`](skill_dream_adapter/README.md) ranks merged pull requests to find the kinds of work the team repeats, distills a new skill only after at least two pull requests show the same procedure, aligns each proposal with the learned skills through the seven operations, and publishes approved skills to the repository as a draft pull request for the team to review. Every session the application starts can then receive the learned skills as context or as a plugin folder. The replay and verified-learning code is unchanged.
+
+  ```python
+  from skill_dream_adapter import CommandModel, GitHubCLI, GitHubPublisher, SkillDreaming
+
+  dreaming = SkillDreaming(
+      source=GitHubCLI(),
+      model=CommandModel('your-agent-cli --print'),
+      state='~/.your-app/skill-dreaming',
+      publisher=GitHubPublisher(),
+  )
+
+  repo = 'path/to/checkout'
+  dreaming.run(repo)
+  for draft in dreaming.drafts(repo):
+      print(draft.skill_md)
+      dreaming.accept(repo, draft.id)
+  dreaming.publish(repo)
+
+  context = dreaming.deliver(repo).context
+  ```
+
+  The application supplies where pull requests come from (GitHub through `gh`, or any review system through JSON), the model that reads them (a function, a command-line agent, or the Anthropic API), and, optionally, how approved skills are published. Applications written in other languages can follow the same steps through `python -m skill_dream_adapter`, which prints JSON. See [skill_dream_adapter/README.md](skill_dream_adapter/README.md).
+
+## Overview
+
 ![Skill Dreaming: PR-guided skill generation, alignment, and repository maintenance](assets/main_figure.png)
 
 Pull requests capture more than code changes. They reveal how features fit into a repository, which abstractions to reuse, and what testing, documentation, configuration, or compatibility work a complete change requires. **Skill Dreaming** turns these development records into reusable, repository-specific skills. For each new request, it draws on the current repository, earlier PRs, and existing skills to generate and align the skills needed for implementation and maintenance. Subsequent PR outcomes inform the next round of updates, allowing the skill library to evolve with the repository while model weights remain fixed.
@@ -65,6 +93,7 @@ Use [.env.example](.env.example) and [configs/agent.example.json](configs/agent.
 | `skill_dream/skill_context.py` | Source-date filtering, conflict handling, and context-limited skill injection |
 | `skill_dream/workflow.py` | Candidate construction and verification, maintenance planning, and bounded repair |
 | `skill_dream/pipeline.py` | Sequential task replay, patch evaluation, and outcome recording |
+| `skill_dream_adapter/` | Adapter that learns skills from merged pull requests inside any application |
 | `verified_a2_driver.py`, `verified_a2_driver_sonnet.py` | SWE-bench Verified patch generation with separate local skill pools |
 | `verified_external_driver.py` | Method-inspired retrieval adapters, not official method implementations |
 | `verified_eval.py`, `verified_eval_iso.py` | Wrappers for the official SWE-bench Verified evaluation harness |
