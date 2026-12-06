@@ -1,8 +1,8 @@
+<div align="center">
+
 <h1 align="center">Skill Dreaming</h1>
 
-<p align="center">
-  <strong>Learning from pull requests to extend and maintain evolving repositories.</strong>
-</p>
+<h3 align="center">Learning from pull requests to extend and maintain evolving repositories.</h3>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2610.36188"><img src="https://img.shields.io/badge/arXiv-2610.36188-b31b1b" alt="arXiv:2610.36188"></a>
@@ -10,11 +10,26 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+">
 </p>
 
-## Overview
+<p align="center">
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-news"><b>News</b></a> &nbsp;·&nbsp;
+  <a href="#-workflow"><b>Workflow</b></a> &nbsp;·&nbsp;
+  <a href="#-install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#-use"><b>Use</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
+</div>
+
+## 📖 Overview
+
+<div align="center">
 
 ![Skill Dreaming: PR-guided skill generation, alignment, and repository maintenance](assets/main_figure.png)
 
-[PDF with selectable text](assets/main_figure_selectable.pdf) | [SVG with selectable text](assets/main_figure_selectable.svg)
+<sub>[PDF with selectable text](assets/main_figure_selectable.pdf) | [SVG with selectable text](assets/main_figure_selectable.svg)</sub>
+
+</div>
 
 Pull requests capture more than code changes. They reveal how features fit into a repository, which abstractions to reuse, and what testing, documentation, configuration, or compatibility work a complete change requires. **Skill Dreaming** turns these development records into reusable, repository-specific skills. For each new request, it draws on the current repository, earlier PRs, and existing skills to generate and align the skills needed for implementation and maintenance. Subsequent PR outcomes inform the next round of updates, allowing the skill library to evolve with the repository while model weights remain fixed.
 
@@ -44,7 +59,7 @@ Pull requests capture more than code changes. They reveal how features fit into 
 
   The application supplies where pull requests come from (GitHub through `gh`, or any review system through JSON), the model that reads them (a function, a command-line agent, or the Anthropic API), and, optionally, how approved skills are published. Install it with `pip install ./recent_commit`. Applications written in other languages can follow the same steps through `python -m skill_dream_adapter`, which prints JSON. See [recent_commit/README.md](recent_commit/README.md).
 
-## Workflow
+## 🧩 Workflow
 
 The verified-learning workflow follows a sequential loop:
 
@@ -56,7 +71,7 @@ The verified-learning workflow follows a sequential loop:
 
 The active skill pool is bounded. Replaced skills and records removed to meet the capacity limit are archived, preserving their history and the decisions behind each update. Pool capacity, the number of retrieved skills, and the size of the injected context are controlled separately.
 
-## Install
+## 💻 Install
 
 Python 3.10 or later and Git are required.
 
@@ -69,7 +84,7 @@ python -m pip install -e .
 skill-dream --help
 ```
 
-## Use
+## 🚀 Use
 
 Start with an existing Git repository and a task manifest ordered by time. Initialize a skill store for that repository, optionally populate it from accepted historical PRs, and replay the requests in sequence.
 
@@ -83,14 +98,14 @@ The [three-repository example](examples/pro_3repo/README.md) includes two 600-sk
 
 Run generated code in a suitably restricted environment. A Git worktree separates working copies; it is not a security sandbox.
 
-## Configure
+## 🔧 Configure
 
 Use [.env.example](.env.example) and [configs/agent.example.json](configs/agent.example.json) as configuration templates. Choose models and configure provider access locally; keep credentials, datasets, and generated outputs out of version control. Detailed setup instructions are in [Running the code](docs/reproduction.md). Model-backed runs may incur provider charges, while the offline checks below make no model calls.
 
-## Code Layout
+## 📁 Code Layout
 
 | Path | Purpose |
-| --- | --- |
+| :-- | :-- |
 | `skill_dream/skill_store.py` | Skill storage, relationships, retrieval, usage tracking, and archival |
 | `skill_dream/skill_context.py` | Source-date filtering, conflict handling, and context-limited skill injection |
 | `skill_dream/workflow.py` | Candidate construction and verification, maintenance planning, and bounded repair |
@@ -106,7 +121,7 @@ Use [.env.example](.env.example) and [configs/agent.example.json](configs/agent.
 
 The [Skill dataclass](skill_dream/skill_store.py) defines how skills are stored. Alignment supports seven operations: `ADD`, `UPDATE`, `SPECIALIZE`, `EXTEND`, `CONFLICT`, `SUPERSEDE`, and `KEEP`. Proposed operations are validated before they are applied; invalid decisions fall back to adding a new skill or updating an existing one. Replacing a skill requires an explicit replacement relation and a later source date, not merely overlapping keywords. Conflicting alternatives remain in the store but are not injected together.
 
-## Check the Code
+## ✅ Check the Code
 
 Run the release checks, offline tests, and command-line help:
 
@@ -116,7 +131,7 @@ python -m unittest discover -s tests -v
 python -m skill_dream.cli --help
 ```
 
-## Citation
+## 📝 Citation
 
 Please cite our paper if you use Skill Dreaming in your research:
 
