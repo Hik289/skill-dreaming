@@ -12,7 +12,8 @@ IGNORED = {'.git', '.venv', '__pycache__', '.pytest_cache', 'workspace', 'build'
 PUBLICATION_DIRECTORIES = {'paper', 'papers', 'manuscript', 'arxiv', 'overleaf', 'assets'}
 PUBLICATION_SUFFIXES = {'.pdf', '.tex', '.bib', '.cls', '.bst', '.sty'}
 PUBLICATION_DOCUMENTS = {'docs/method.md', 'docs/results.md'}
-PUBLIC_ASSETS = {'assets/main_figure.png'}
+PUBLIC_ASSETS = {'assets/main_figure.png', 'assets/main_figure_selectable.pdf',
+                 'assets/main_figure_selectable.svg'}
 PATTERNS = {
     'private_key': re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'),
     'provider_token': re.compile(r'\b(?:sk-(?:ant-|proj-)?[A-Za-z0-9_-]{24,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16})\b'),
@@ -50,7 +51,8 @@ def check(paths, forbidden=(), code_only=False):
             issues.append({'file': relative, 'line': 0, 'kind': 'symlink'})
             continue
         raw = path.read_bytes()
-        if path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp', '.ico'}:
+        if path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp', '.ico'} or (
+                relative_path.as_posix() in PUBLIC_ASSETS and path.suffix.lower() == '.pdf'):
             continue
         try:
             source = raw.decode('utf-8')

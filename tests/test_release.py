@@ -43,15 +43,19 @@ class ReleaseTests(unittest.TestCase):
                 result = release_check.check([source, readme], code_only=True)
             self.assertTrue(result['passed'], result['issues'])
 
-    def test_release_allows_only_the_current_overview_asset(self):
+    def test_release_allows_only_main_figure_variants(self):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)
             overview, extra = root / 'assets' / 'main_figure.png', root / 'assets' / 'other.png'
+            selectable_pdf = root / 'assets' / 'main_figure_selectable.pdf'
+            selectable_svg = root / 'assets' / 'main_figure_selectable.svg'
             overview.parent.mkdir()
             overview.write_bytes(b'fixture')
             extra.write_bytes(b'fixture')
+            selectable_pdf.write_bytes(b'%PDF-1.4 fixture')
+            selectable_svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
             with patch.object(release_check, 'ROOT', root):
-                self.assertTrue(release_check.check([overview], code_only=True)['passed'])
+                self.assertTrue(release_check.check([overview, selectable_pdf, selectable_svg], code_only=True)['passed'])
                 self.assertFalse(release_check.check([extra], code_only=True)['passed'])
 
     def test_release_rejects_concrete_model_versions_without_echoing_them(self):

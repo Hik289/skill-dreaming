@@ -14,6 +14,8 @@
 
 ![Skill Dreaming: PR-guided skill generation, alignment, and repository maintenance](assets/main_figure.png)
 
+[PDF with selectable text](assets/main_figure_selectable.pdf) | [SVG with selectable text](assets/main_figure_selectable.svg)
+
 Pull requests capture more than code changes. They reveal how features fit into a repository, which abstractions to reuse, and what testing, documentation, configuration, or compatibility work a complete change requires. **Skill Dreaming** turns these development records into reusable, repository-specific skills. For each new request, it draws on the current repository, earlier PRs, and existing skills to generate and align the skills needed for implementation and maintenance. Subsequent PR outcomes inform the next round of updates, allowing the skill library to evolve with the repository while model weights remain fixed.
 
 ## 🔥 News
