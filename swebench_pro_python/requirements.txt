@@ -1,0 +1,5 @@
+mini-swe-agent==2.4.6
+litellm==1.97.0
+pyflakes==3.4.0
+pandas
+tqdm

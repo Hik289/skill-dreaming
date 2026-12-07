@@ -13,6 +13,7 @@
 <p align="center">
   <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
   <a href="#-news"><b>News</b></a> &nbsp;·&nbsp;
+  <a href="#-results"><b>Results</b></a> &nbsp;·&nbsp;
   <a href="#-workflow"><b>Workflow</b></a> &nbsp;·&nbsp;
   <a href="#-install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="#-use"><b>Use</b></a> &nbsp;·&nbsp;
@@ -34,6 +35,8 @@
 Pull requests capture more than code changes. They reveal how features fit into a repository, which abstractions to reuse, and what testing, documentation, configuration, or compatibility work a complete change requires. **Skill Dreaming** turns these development records into reusable, repository-specific skills. For each new request, it draws on the current repository, earlier PRs, and existing skills to generate and align the skills needed for implementation and maintenance. Subsequent PR outcomes inform the next round of updates, allowing the skill library to evolve with the repository while model weights remain fixed.
 
 ## 🔥 News
+
+- **[2026-12-06] 🏆 Opus 5.5 reaches 93.0% on the Python tasks of SWE-bench Pro.** Skill Dreaming combines repository skills learned from earlier pull requests with three other steps: clean-container checks, an independent review against the request, and a judge that picks one of six attempts. It resolves 240 of the 258 valid Python tasks (93.0%), or 240 of all 266 (90.2%). Our earlier result was 88 of 100 (88.0%) on a 100-task subset, with one attempt per task. [`swebench_pro_python/`](swebench_pro_python) holds everything needed to reproduce the run: the agent prompt, the skills each task received, the skill library, the review and judge prompts, the runner and the grading. It also holds the protocol fixed before the last three attempts ran, every attempt's outcome and the 266 chosen patches.
 
 - **[2026-12-02] 🚀 Recent commit: Skill Dreaming now runs inside any app.** Coding agents, IDE extensions, review bots, CI services, and internal developer platforms can now learn repository skills from the pull requests a team has already merged. The new adapter in [`recent_commit/`](recent_commit), `skill_dream_adapter`, ranks merged pull requests to find the kinds of work the team repeats, distills a new skill only after at least two pull requests show the same procedure, aligns each proposal with the learned skills through the seven operations, and publishes approved skills to the repository as a draft pull request for the team to review. Every session the application starts can then receive the learned skills as context or as a plugin folder. The replay and verified-learning code is unchanged.
 
@@ -58,6 +61,20 @@ Pull requests capture more than code changes. They reveal how features fit into 
   ```
 
   The application supplies where pull requests come from (GitHub through `gh`, or any review system through JSON), the model that reads them (a function, a command-line agent, or the Anthropic API), and, optionally, how approved skills are published. Install it with `pip install ./recent_commit`. Applications written in other languages can follow the same steps through `python -m skill_dream_adapter`, which prints JSON. See [recent_commit/README.md](recent_commit/README.md).
+
+## 📊 Results
+
+Both results are on SWE-bench Pro (public set) in its three Python repositories, `ansible/ansible`, `internetarchive/openlibrary` and `qutebrowser/qutebrowser`. Both use Opus 5.5 and the official grading.
+
+| | 2026-10 | 2026-12 (new) |
+| --- | --- | --- |
+| Tasks | 100-task subset | All 266 Python tasks (258 valid) |
+| Setup | One attempt with skills retrieved from earlier pull requests | Skills, clean-container checks, independent review, and a judge choosing among six attempts |
+| Without skills | 79/100 (79.0%) | 238/258 (92.2%), same setup without skills |
+| **Skill Dreaming** | **88/100 (88.0%)** | **240/258 (93.0%)**; 240/266 (90.2%) |
+| Code | [`miniagent/rebuild_a2_driver.py`](miniagent/rebuild_a2_driver.py) | [`swebench_pro_python/`](swebench_pro_python) |
+
+The 258 valid tasks leave out 8 tasks that even the gold patch fails in the official environment. On those 258 tasks, the unmodified mini-swe-agent prompt with one attempt resolves 223 (86.4%). [swebench_pro_python/README.md](swebench_pro_python/README.md) gives the protocol, the per-task outcomes and how to rerun or re-grade.
 
 ## 🧩 Workflow
 
@@ -111,6 +128,7 @@ Use [.env.example](.env.example) and [configs/agent.example.json](configs/agent.
 | `skill_dream/workflow.py` | Candidate construction and verification, maintenance planning, and bounded repair |
 | `skill_dream/pipeline.py` | Sequential task replay, patch evaluation, and outcome recording |
 | `recent_commit/` | Recent commit: the `skill_dream_adapter` package, which learns skills from merged pull requests inside any application |
+| `swebench_pro_python/` | The 93.0% SWE-bench Pro setup: agent prompt, skill library and skill blocks, checks, review, six attempts, judge, grading and per-task results |
 | `verified_a2_driver.py`, `verified_a2_driver_sonnet.py` | SWE-bench Verified patch generation with separate local skill pools |
 | `verified_external_driver.py` | Method-inspired retrieval adapters, not official method implementations |
 | `verified_eval.py`, `verified_eval_iso.py` | Wrappers for the official SWE-bench Verified evaluation harness |

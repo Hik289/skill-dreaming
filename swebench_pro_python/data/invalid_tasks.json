@@ -1,0 +1,10 @@
+{
+ "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": "problem statement is \"nan\" in the official dataset",
+ "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86": "one F2P test id is never produced by the official parser; gold fails here",
+ "instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4": "year-dependent P2P test ids (test_future_publication_dates_are_deleted); gold fails here",
+ "instance_internetarchive__openlibrary-1351c59fd43689753de1fca32c78d539a116ffc1-v29f82c9cf21d57b242f8d8b0e541525d259e2d63": "year-dependent P2P test ids (test_future_publication_dates_are_deleted); gold fails here",
+ "instance_internetarchive__openlibrary-1894cb48d6e7fb498295a5d3ed0596f6f603b784-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4": "year-dependent P2P test ids (test_future_publication_dates_are_deleted); gold fails here",
+ "instance_internetarchive__openlibrary-43f9e7e0d56a4f1d487533543c17040a029ac501-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4": "year-dependent P2P test ids (test_future_publication_dates_are_deleted); gold fails here",
+ "instance_internetarchive__openlibrary-b112069e31e0553b2d374abb5f9c5e05e8f3dbbe-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": "year-dependent P2P test ids (test_future_publication_dates_are_deleted); gold fails here",
+ "instance_internetarchive__openlibrary-fdbc0d8f418333c7e575c40b661b582c301ef7ac-v13642507b4fc1f8d234172bf8129942da2c2ca26": "year-dependent P2P test ids (test_future_publication_dates_are_deleted); gold fails here"
+}

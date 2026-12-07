@@ -1,0 +1,751 @@
+[
+ {
+  "task": "instance_qutebrowser__qutebrowser-9ed748effa8f3bcd804612d9291da017b514e12f-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "1f12b4c1c1d45692e195ace39478e89d462662c5",
+  "op": "ADD",
+  "target": "qute-0001",
+  "note": null
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-fec187c2cb53d769c2682b35ca77858a811414a8-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "351b6c9b45366b609c861762e5c27623d486063e",
+  "op": "ADD",
+  "target": "qute-0002",
+  "note": "The only related existing skill covers color configtype validation, so nothing covers the urlutils search-engine URL test conventions."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-fec187c2cb53d769c2682b35ca77858a811414a8-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "31a122e97be807fa954920eaec38f826f8a74c8d",
+  "op": "ADD",
+  "target": "qute-0003",
+  "note": "No existing skill covers how search terms are encoded in urlutils._get_search_url, including the quote(safe='') slash encoding for path-style templates."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e64622cd2df5b521342cf4a62e0d4cb8f8c9ae5a-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "06765086877dc5f09844d32af7d0bff897cf3a31",
+  "op": "ADD",
+  "target": "qute-0004",
+  "note": "None of the existing skills covers PyQt signal name parsing or the debug helpers in utils/misc.py; they deal with color config validation and search URL encoding."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "eb276df8767b23b0073481be9f46dff056f36c3e",
+  "op": "ADD",
+  "target": "qute-0005",
+  "note": "No existing skill covers rejecting empty or whitespace-only search terms in _parse_search_term, or how is_url handles the resulting ValueError; qute-0002 and qute-0003 only cover engine selection and term encoding."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "fe3eb30892618a3993e82316bb24440f5ac4b3ec",
+  "op": "ADD",
+  "target": "qute-0006",
+  "note": "No existing skill covers the InvalidUrlError exception hierarchy in urlutils or how callers translate it into user-facing errors."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "354018efcd41df3f26c0c4830e43185a6c64f97f",
+  "op": "ADD",
+  "target": "qute-0007",
+  "note": "No existing skill covers is_url's URL-versus-search classification chain or its final QUrl.fromUserInput validity guard."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e34dfc68647d087ca3175d9ad3f023c30d8c9746-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "6d51fcfb2e7ca4c21499413ff87339354aab8e2c",
+  "op": "ADD",
+  "target": "qute-0008",
+  "note": "No existing skill covers fuzzy_url's do_search argument; note that its FuzzyUrlError handling was later replaced by InvalidUrlError (new skill 1)."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "cb59619327e7fa941087d62b83459750c1b7c579",
+  "op": "ADD",
+  "target": "qute-0009",
+  "note": "No existing skill covers QtFont family parsing or its empty-family guard; the related skills deal with colors, urlutils and signals."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "6cceadd9a79a83c5c351d633e486149af1746cbc",
+  "op": "ADD",
+  "target": "qute-0010",
+  "note": "No existing skill describes renaming or retyping a setting with YamlMigrations in configfiles.py and its autoconfig-based tests."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "6cceadd9a79a83c5c351d633e486149af1746cbc",
+  "op": "ADD",
+  "target": "qute-0011",
+  "note": "No existing skill covers the Font.default_family substitution, its late_init setup or the change-filter refresh."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "777cfbf1bae1f24753d42d3ac86fb00d3b39ae3a",
+  "op": "ADD",
+  "target": "qute-0012",
+  "note": "The QtFont to_py family-list parsing and the Qt 5.13 setFamilies feature detection are not covered by any existing skill; the color-validation skill is about a different configtype."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5fdc83e5da6222fe61163395baaad7ae57fa2cb4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "1d01ba40800328c81a15c176f9b2f71a969305e2",
+  "op": "ADD",
+  "target": "qute-0013",
+  "note": "No existing skill covers hypothesis fuzz testing of configutils parsers such as parse_font_families."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "22f3fade24dbe6b3bdf737c8395360ca9e6b203b",
+  "op": "ADD",
+  "target": "qute-0014",
+  "note": "No existing skill covers plain changes to option defaults: editing configdata.yml defaults, keeping settings.asciidoc in sync and adjusting tests whose custom values collide with the new default. qute-0010 covers renames or retypes that need a YAML migration, and qute-0011/qute-0012 cover font resolution and parsing. This 2017 skill's `fonts.monospace` and `monospace`-keyword details predate the 2020-01 change to `default_family` described in qute-0010/qute-0011."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-305e7c96d5e2fdb3b248b27dfb21042fb2b7e0b8-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "77fa0730c871fedb96eeadb10e7b7f3339655b4a",
+  "op": "ADD",
+  "target": "qute-0015",
+  "note": "None of the existing skills covers completion models or win_id filtering (they deal with fuzzy_url, QtFont parsing and config defaults), so this is added as a new skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184",
+  "source": "cc0f5fc6d400e12833ba729049e31d16cf836d53",
+  "op": "SPECIALIZE",
+  "target": "qute-0010",
+  "note": "This is the bool-to-string-enum case of the general retype/rename YAML migration skill, done with the `_migrate_bool` helper and its (true_value, false_value) argument order."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-233cb1cc48635130e5602549856a6fa4ab4c087f-v35616345bb8052ea303186706cec663146f0f184",
+  "source": "01aea3d67cfb7b8eeb2febfc141726e082d50998",
+  "op": "ADD",
+  "target": "qute-0017",
+  "note": "No existing skill covers registering backend/Qt-version-gated end2end BDD markers in pytest.ini and tests/end2end/conftest.py."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-8d05f0282a271bfd45e614238bd1b555c58b3fc1-v35616345bb8052ea303186706cec663146f0f184",
+  "source": "653551e2d8e288eae5d47b2c367e997fb916b630",
+  "op": "ADD",
+  "target": "qute-0018",
+  "note": "No existing skill covers the `_migrate_string_value` regex-rewrite helper or its `isinstance(val, str)` guard against None and coerced values: qute-0016 covers only bool-to-string migrations via `_migrate_bool`, and qute-0010 covers renames and retypes in the later YamlMigrations API, so this is added as a separate skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-de4a1c1a2839b5b49c3d4ce21d39de48d24e2091-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "0e64511d635aecf32283138936a4c4f36d22375e",
+  "op": "ADD",
+  "target": "qute-0019",
+  "note": "No existing skill covers setting early Qt environment variables from config and backend in configinit._init_envvars; the related skills cover font defaults, migrations and default changes."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-de4a1c1a2839b5b49c3d4ce21d39de48d24e2091-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "0cd5d4300b4955cb9a8e74506fd1b181f5f72e01",
+  "op": "EXTEND",
+  "target": "qute-0010",
+  "note": "Adds the plain-rename workflow (the `renamed:` stub in configdata.yml, updating attribute and string-literal references, docs and tests) to the existing rename/retype migration skill, which is compatible with it."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-de4a1c1a2839b5b49c3d4ce21d39de48d24e2091-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "d8392d4852fd4c3e699304e23daa9b684d4fd303",
+  "op": "ADD",
+  "target": "qute-0020",
+  "note": "No existing skill covers mapping qt.* options to environment variables in _init_envvars or the merged parametrized TestEarlyInit.test_env_vars test, so it must be added."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-1a9e74bfaf9a9db2a510dc14572d33ded6040a57-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "ebf4b987ecb6c239af91bb44235567c30e288d71",
+  "op": "ADD",
+  "target": "qute-0021",
+  "note": "None of the existing skills covers how qtargs.py builds QtWebEngine --enable-features flags (they cover config migrations and end2end markers), so this is new knowledge."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+  "source": "45b1285402349e180e8f0a58978ef3148d0d1875",
+  "op": "ADD",
+  "target": "qute-0022",
+  "note": "None of the existing skills covers TabWidget per-tab state APIs or set_tab_pinned callers, so this is new knowledge."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-1943fa072ec3df5a87e18a23b0916f134c131016-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+  "source": "1e473c4bc01da1d7f1c4386d8b7b887e00fbf385",
+  "op": "ADD",
+  "target": "qute-0023",
+  "note": "No existing skill covers delegating TabbedBrowser display updates such as favicons to TabWidget helpers; the signal-name helper skill is unrelated."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-46e6839e21d9ff72abb6c5d49d5abaa5a8da8a81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "dfe2f9e38c342ae9e36c85e8c8b4dc3c595c2a1d",
+  "op": "ADD",
+  "target": "qute-0024",
+  "note": "No existing skill documents the semantics of qtutils.version_check, including the compiled and PyQt checks, the ValueError for exact plus compiled, and its test parametrization; qute-0017 and qute-0021 only call it."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-46e6839e21d9ff72abb6c5d49d5abaa5a8da8a81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "6c3f90146f9742f3854faf7b096a3fb99d145d16",
+  "op": "ADD",
+  "target": "qute-0025",
+  "note": "No existing skill covers when to choose compiled=True versus compiled=False for Qt-version-gated workarounds and features, or the strict-to-compiled rename; existing skills only use version_check incidentally."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-46e6839e21d9ff72abb6c5d49d5abaa5a8da8a81-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "fe145b66c1849513412532d24c994e016530e757",
+  "op": "ADD",
+  "target": "qute-0026",
+  "note": "No existing skill covers Linux distribution detection via version.distribution() and its os-release parametrized tests."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-bedc9f7fadf93f83d8dee95feeecb9922b6f063f-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "883febe24324c7ae23972f43cd98bd8a3ee5c3e6",
+  "op": "ADD",
+  "target": "qute-0027",
+  "note": "No existing skill covers the QColor-returning interpolate_color helper or its return-type conventions; the related skills deal with config color validation, searchengine encoding and version checks, so the knowledge is new."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-cc360cd4a34a126274c7b51f3b63afbaf3e05a02-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "96b997802e942937e81d2b8a32d08f00d3f4bc4e",
+  "op": "ADD",
+  "target": "qute-0028",
+  "note": "No existing skill covers adding a string-to-number parsing helper such as parse_duration in utils.py with its sentinel return and parametrized tests; the related skills are about signal names, URLs, config migration and colors."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-cc360cd4a34a126274c7b51f3b63afbaf3e05a02-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "96b997802e942937e81d2b8a32d08f00d3f4bc4e",
+  "op": "ADD",
+  "target": "qute-0029",
+  "note": "No existing skill covers changing the argument type, name or meaning of a @cmdutils.register command, the help text derived from its docstring, or the behavior change this causes for users; qute-0010 deals only with config settings."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-36ade4bba504eb96f05d32ceab9972df7eb17bcc-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "1a9e74bfaf9a9db2a510dc14572d33ded6040a57",
+  "op": "UPDATE",
+  "target": "qute-0021",
+  "note": "The new change revises qute-0021's procedure: user-supplied --enable-features flags are now filtered and merged, and the functions take a new feature_flags parameter, so that skill is revised with the new steps and test conventions."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-0fc6d1109d041c69a68a896db87cf1b8c194cef7-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "d5d31bdf04938629843878dbefa3c9a80e92e146",
+  "op": "ADD",
+  "target": "qute-0030",
+  "note": "None of the existing skills covers type-annotation conventions for completion models: qute-0015 is about win_id filtering logic, and the other two concern unrelated misc/config code."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-fd6790fe8c02b144ab2464f1fc8ab3d02ce3c476-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "569bb0fa0989ae3a87d7725d2a19c9d746bf42d8",
+  "op": "ADD",
+  "target": "qute-0031",
+  "note": "No existing skill covers the cmdutils.Value / ArgInfo.value mechanism for injecting count and win_id. qute-0029 only uses it in passing, so this is added as a new skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-fd6790fe8c02b144ab2464f1fc8ab3d02ce3c476-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "47451aa495172f8faf34408b0fdd49424d9999c3",
+  "op": "SPECIALIZE",
+  "target": "qute-0029",
+  "note": "This is a narrower case of changing a registered command's argument semantics: what happens when no argument or count is given. Its win_id/count decorators are updated to the value=cmdutils.Value.* API that qute-0029 and the newer cmdutils.Value change use."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184",
+  "source": "5ee28105ad972dd635fcdc0ea56e5f82de478fb1",
+  "op": "ADD",
+  "target": "qute-0033",
+  "note": "No existing skill covers comparing old state-file values in StateConfig.__init__ to set change flags or opening the changelog after an upgrade."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184",
+  "source": "5ee28105ad972dd635fcdc0ea56e5f82de478fb1",
+  "op": "ADD",
+  "target": "qute-0034",
+  "note": "The existing config skills cover renaming, migrating and changing defaults of settings, but none covers adding a brand-new option to configdata.yml, settings.asciidoc and the changelog."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f631cd4422744160d9dcf7a0455da532ce973315-v35616345bb8052ea303186706cec663146f0f184",
+  "source": "3e0ca5d94dbc4a803b7d3c99799d078b57b4c258",
+  "op": "ADD",
+  "target": "qute-0035",
+  "note": "No existing skill covers moving a singleton out of objreg into a module-level global such as configfiles.state, or the monkeypatch test conventions that go with it."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-54bcdc1eefa86cc20790973d6997b60c3bba884c-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "4da8af0e1d04ef6d8f537b7d5a23f6962d67b1ff",
+  "op": "ADD",
+  "target": "qute-0036",
+  "note": "No existing skill covers resource cache keys in utils.preload_resources or the Windows '/' versus os.path.join key mismatch."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-54bcdc1eefa86cc20790973d6997b60c3bba884c-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "b4a2352833bfb06c86c1afb8b088cead0ef7c6d5",
+  "op": "ADD",
+  "target": "qute-0037",
+  "note": "No existing skill covers bundled HTML/JS resource preloading at startup, read_file caching or the jinja.render behavior change."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-54bcdc1eefa86cc20790973d6997b60c3bba884c-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "86863f8cd45ef96eb831bf15792230e49190cbec",
+  "op": "ADD",
+  "target": "qute-0038",
+  "note": "No existing skill covers the importlib_resources backend for read_file or the new TestReadFile mock target 'qutebrowser.utils.utils.importlib_resources.files'."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-394bfaed6544c952c6b3463751abab3176ad4997-vafb3e8e01b31319c66c4e666b8a3b1d8ba55db24",
+  "source": "7370f61f5aac746743dafab538c37f109a09ef17",
+  "op": "ADD",
+  "target": "qute-0039",
+  "note": "None of the existing skills covers adding modules or version attributes to `_module_versions()` and the matching `ImportFake` test mapping. Distribution detection, version_check semantics and end2end markers are different procedures."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3d01c201b8aa54dd71d4f801b1dd12feb4c0a08a-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "62c71975a2a1d270d77c283fb6d912be50cb929b",
+  "op": "ADD",
+  "target": "qute-0040",
+  "note": "No existing skill covers this maintenance rule: nested resource subdirectories such as javascript/quirks need their own explicit preload_resources entry, because globbing is non-recursive and recursion was deliberately avoided."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3d01c201b8aa54dd71d4f801b1dd12feb4c0a08a-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "54bcdc1eefa86cc20790973d6997b60c3bba884c",
+  "op": "SUPERSEDE",
+  "target": "qute-0036",
+  "note": "The 2021-01 _glob_resources helper (pathlib/zipfile.Path branches, posixpath.join names) replaces the 2018 resource_filename/os.path glob approach of qute-0036 and keeps its forward-slash key rule as a pitfall."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3d01c201b8aa54dd71d4f801b1dd12feb4c0a08a-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "9313523ae144f350ce5c930e735ba9257c34067e",
+  "op": "EXTEND",
+  "target": "qute-0038",
+  "note": "The KeyError-to-FileNotFoundError workaround is a compatible addition to the importlib_resources-based read_file procedure in qute-0038."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3d01c201b8aa54dd71d4f801b1dd12feb4c0a08a-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "a015e2603b91cdc796c3729e612112dacc0a62fc",
+  "op": "SUPERSEDE",
+  "target": "qute-0037",
+  "note": "The 2021-03 move to qutebrowser/utils/resources.py with read_file/read_file_binary and importlib_resources replaces the outdated 2018 pkg_resources-based utils.read_file(binary=...) skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3d01c201b8aa54dd71d4f801b1dd12feb4c0a08a-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "a015e2603b91cdc796c3729e612112dacc0a62fc",
+  "op": "ADD",
+  "target": "qute-0043",
+  "note": "No existing skill covers the generic procedure of moving helpers out of utils.py into a new module and updating callers and test patch targets."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "94967ee979350271a0e8ff9dcbbad4cab50236e5",
+  "op": "UPDATE",
+  "target": "qute-0021",
+  "note": "The 2021 change revises qute-0021's qtargs feature-flag procedure: version gating moves from qtutils.version_check to a single WebEngineVersions object passed down, and enabled/disabled features are returned together, so the skill is revised while its merge/test conventions are kept."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ef5ba1a0360b39f9eff027fbdc57f363597c3c3b-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "1a4532557256a5d45c28053c6790335528166a0e",
+  "op": "ADD",
+  "target": "qute-0044",
+  "note": "No existing skill covers WebEngineVersions construction or qtwebengine_versions() source ordering; qute-0039 only covers listing modules in the version report."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-44e64199ed38003253f0296badd4a447645067b6-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "122002ca3e4e47d4aa06b4b38276c6b0e46e30a6",
+  "op": "SPECIALIZE",
+  "target": "qute-0044",
+  "note": "Narrower maintenance procedure for the _CHROMIUM_VERSIONS mapping (exact key, then minor-key fallback) within the general QtWebEngine version detection skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-44e64199ed38003253f0296badd4a447645067b6-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "15a04c71b231668110087b63a0ea1b4538fd36a9",
+  "op": "UPDATE",
+  "target": "qute-0044",
+  "note": "Revises the existing source order (UA, PyQt, Qt) to the newer fallback chain with ELF and importlib sources, plus the helper and test conventions for adding sources."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "a2dddbeba74c7df364f70c3129437d1874f932c8",
+  "op": "ADD",
+  "target": "qute-0046",
+  "note": "None of the related existing skills (tab display delegation, command special argument values, command dispatcher defaults) covers GUIProcess outcome handling or ExternalEditor cleanup, so this is added as a new skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-996487c43e4fcc265b541f9eca1e7930e3c5cf05-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "64baebcf08b994b40f66830d46f807de430ffde3",
+  "op": "ADD",
+  "target": "qute-0047",
+  "note": "No existing skill covers adding a user-supplied completions option to a configtype; the related skills deal with color, font and URL validation and with setting migration."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-996487c43e4fcc265b541f9eca1e7930e3c5cf05-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "b171f3c0f2bd52f30330843a742d4bf9600b420d",
+  "op": "ADD",
+  "target": "qute-0048",
+  "note": "Converting the exceptions that FormatString's str.format probing can raise into ValidationError is not covered by any existing skill; qute-0009 is about QtFont family parsing only and is not a general hardening procedure."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-c580ebf0801e5a3ecabc54f327498bb753c6d5f2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "fd48e29a54f839c4538367aeea549f8def8706a7",
+  "op": "ADD",
+  "target": "qute-0049",
+  "note": "No existing skill covers testing per-domain host blocking in HostBlocker with config_stub.set_obj and pattern scoping."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-c580ebf0801e5a3ecabc54f327498bb753c6d5f2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "7ad7623d7338d20c339684117487a98aac589ac8",
+  "op": "ADD",
+  "target": "qute-0050",
+  "note": "No existing skill covers the request filter infrastructure or how it is wired into the QtWebEngine, QtWebKit and MHTML request sites."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-c580ebf0801e5a3ecabc54f327498bb753c6d5f2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "7ad7623d7338d20c339684117487a98aac589ac8",
+  "op": "ADD",
+  "target": "qute-0051",
+  "note": "No existing skill covers creating a thin public qutebrowser/api facade over qutebrowser/extensions; cmdutils re-export is only tangentially related."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-c580ebf0801e5a3ecabc54f327498bb753c6d5f2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "4223fcecf738555cd5c32f551bbc32985a95d62c",
+  "op": "ADD",
+  "target": "qute-0052",
+  "note": "No existing skill covers Values.get_for_url lookup in configutils; the related urlutils skills are about search URLs and invalid-URL handling."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-6dd402c0d0f7665d32a74c43c5b4cf5dc8aff28d-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "9ff9fd0a0244aa8ffc2fb56cbb7ba445d75f0b9c",
+  "op": "ADD",
+  "target": "qute-0053",
+  "note": "None of the existing skills covers Brave adblock (python-adblock) cache deserialization or the handling of Rust-originated ValueErrors in braveadblock.py, so this is added as a new skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-6dd402c0d0f7665d32a74c43c5b4cf5dc8aff28d-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "2c6b7c69674639f657831de945ce4d8ee6919811",
+  "op": "ADD",
+  "target": "qute-0054",
+  "note": "None of the existing skills covers guarding the Brave adblock cache is_file() probe with OSError logging and an early return; the existing skills deal with URL errors, bundled resources and request filters."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-8f46ba3f6dc7b18375f7aa63c48a1fe461190430-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "cf570c22c6679e94f24ed52a653b3541479a3cdc",
+  "op": "ADD",
+  "target": "qute-0055",
+  "note": "None of the existing skills cover defining argparse CLI arguments in qutebrowser.py, such as hidden SUPPRESS flags, store_true, or restart-compatibility flags; they deal with config settings and Qt args, so this is new knowledge."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-1af602b258b97aaba69d2585ed499d95e2303ac2-v2ef375ac784985212b1805e1d0431dc8f1b3c171",
+  "source": "ab65c542a0551abf105eeb58803cd08bd040753b",
+  "op": "ADD",
+  "target": "qute-0056",
+  "note": "None of the existing skills covers readline-style :rl-* commands in readlinecommands.py or their bridge, deprecation and test conventions; the related skills deal with config settings and CommandDispatcher behavior, which are different procedures."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-bf045f7ec7c27709ea3ef61cf41a24e8fdd2e7da-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "8ed08eb213f6218f779f5e79884aba6f3a594397",
+  "op": "ADD",
+  "target": "qute-0057",
+  "note": "No existing skill covers the in-page search API (wrap, reverse or ignore_case options and find flags) across the WebEngine and WebKit backends; the related skills cover qtargs, the request filter API, tab icon delegation and end2end markers."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-bf045f7ec7c27709ea3ef61cf41a24e8fdd2e7da-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "e15bda307e42c288b926f578e7bf8c610e4767af",
+  "op": "ADD",
+  "target": "qute-0058",
+  "note": "No existing skill covers the search navigation callbacks (the SearchNavigationResult enum, wrap detection and the search-hit messages), so it is added as a new skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5e0d6dc1483cb3336ea0e3dcbd4fe4aa00fc1742-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "1b84bbd61d5d626dcb1dbdbe9a4752a2fbc01b3c",
+  "op": "ADD",
+  "target": "qute-0059",
+  "note": "None of the existing skills covers profile-level injection of internal JS or the wrap_global idempotency guard. The related ones only deal with resource reading, version detection and the search API."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "662fa69912c22dc520a861c27b04ea2c23a5da37",
+  "op": "EXTEND",
+  "target": "qute-0034",
+  "note": "The new skill adds structured Dict/FlagList types, `config.cache` access, Dict doc rendering and a KeyError pitfall to the existing add-config-setting procedure, all compatible with it."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ec2dcfce9eee9f808efc17a1b99e227fc4421dea-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "662fa69912c22dc520a861c27b04ea2c23a5da37",
+  "op": "ADD",
+  "target": "qute-0060",
+  "note": "No existing skill covers routing JavaScript console messages through shared.javascript_log_message and the content.javascript.log_message setting."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-0833b5f6f140d04200ec91605f88704dd18e2970-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "df0acb3fe8ad8a4159eb1198c528c776d40b6c43",
+  "op": "ADD",
+  "target": "qute-0061",
+  "note": "No existing skill covers how GUIProcess wires QProcess signals to its private slots and re-emitted signals, including the move from error to errorOccurred; qute-0046 is about outcome consumers, and qute-0004 and qute-0023 are unrelated signal and tab helpers."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "56c524d0fe3eb76f760c316614fbe8dd2d7ca914",
+  "op": "ADD",
+  "target": "qute-0062",
+  "note": "None of the related existing skills covers KeySequence construction or the explicit int conversion of Qt key and modifier values in keyutils."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "fce306d5f184f185b660f35ec2808b6745d57520",
+  "op": "ADD",
+  "target": "qute-0063",
+  "note": "No existing skill covers removing int() casts on Qt enums and flags for Qt 6 or replacing hex logging with debug.qenum_key/qflags_key."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "29fdd1acc410da016c44f3cc921f538b575520c7",
+  "op": "ADD",
+  "target": "qute-0064",
+  "note": "No existing skill covers keyutils modifier and key string conversion, special-key parsing, or the key_data completeness tests."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "4307a226c7d05b4bd76ab6078349a60d7a54b778",
+  "op": "ADD",
+  "target": "qute-0065",
+  "note": "No existing skill covers Qt.Key/KeyboardModifier type safety in keyutils, i.e. the _assert_plain_* helpers and wrapping event keys in Qt.Key."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367",
+  "source": "923c248e1296d12072d03500276587999fd610d0",
+  "op": "ADD",
+  "target": "qute-0066",
+  "note": "No existing skill covers removing old-Qt workarounds such as KeyInfo's custom __hash__ together with its attrs hash=False argument."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e5340c449f23608803c286da0563b62f58ba25b0-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "2f3ae984d04261d1df735f8688fb8d5e6013675f",
+  "op": "ADD",
+  "target": "qute-0067",
+  "note": "None of the existing skills (resources, request filters, search, JS injection) covers certificate error wrappers or the shared ignore_certificate_error flow, so this is new knowledge."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e5340c449f23608803c286da0563b62f58ba25b0-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "046148fa8fac770b4e1816af4b9342f17bc361d4",
+  "op": "ADD",
+  "target": "qute-0068",
+  "note": "HTML formatting of certificate error wrappers and its parametrized test_html conventions are not covered by any existing skill, so it is added as a separate skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-479aa075ac79dc975e2e949e188a328e95bf78ff-vc2f56a753b62a190ddb23cd330c257b9cf560d12",
+  "source": "db1382f75c975ea94ad962444cc0e536a963cb81",
+  "op": "SPECIALIZE",
+  "target": "qute-0044",
+  "note": "The ELF string-extraction regex fix is a narrower case of the ELF source within the broader QtWebEngine version-detection skill, so it is added as a specialization linked to qute-0044."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ed19d7f58b2664bb310c7cb6b52c5b9a06ea60b2-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "152d789a034c1818098982688ee73579cee5abcd",
+  "op": "ADD",
+  "target": "qute-0070",
+  "note": "No existing skill covers adding a new ConfigCommands command that loads a qute:// page via objreg tabbed-browser load_url with tabbed_browser_stubs tests. qute-0032 is about changing CommandDispatcher no-arg defaults via self.openurl, and qute-0031 is about injected argument values."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ed19d7f58b2664bb310c7cb6b52c5b9a06ea60b2-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "e2ed55ec2a362b258078a9925368d8515a639b31",
+  "op": "ADD",
+  "target": "qute-0071",
+  "note": "Removing an obsolete command flag together with its qute:// handler branch, dead helper module and doc anchors is a distinct maintenance procedure. qute-0010 only covers settings removal/renames with YAML migrations, so nothing existing covers it."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f7753550f2c1dcb2348e4779fd5287166754827e-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "6d08deac40f85978d16f68589b3353eab396a198",
+  "op": "UPDATE",
+  "target": "qute-0065",
+  "note": "The 2022 change revises the 2019 'wrap Qt.Key(e.key()) at the boundary' procedure: conversion now goes through KeyInfo.from_event/from_qt, ValueError becomes InvalidKeyError, and callers get explicit handling for it."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f7753550f2c1dcb2348e4779fd5287166754827e-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "232bea57e3d3517e2f4bc4ba454c8056ce9d4ead",
+  "op": "ADD",
+  "target": "qute-0072",
+  "note": "No existing skill covers building a __repr__ with utils.get_repr plus qenum_key/qflags_key or its exact-string repr test; qute-0063 only covers replacing hex log formatting with debug helpers."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-5cef49ff3074f9eab1da6937a141a39a20828502-v02ad04386d5238fe2d1a1be450df257370de4b6a",
+  "source": "c41f152fa5b0bc44e15779e99706d7fb8431de85",
+  "op": "ADD",
+  "target": "qute-0073",
+  "note": "No existing skill covers GUIProcess's own failure message wording (outcome text plus ':process PID'), the matching changelog entry, or the test_guiprocess.py conventions (processId patched to 1234, message_mock.getmsg exact strings, caplog positional checks); qute-0046 covers external outcome consumers such as the editor, and qute-0061 covers QProcess signal wiring."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-a25e8a09873838ca9efefd36ea8a45170bbeb95c-vc2f56a753b62a190ddb23cd330c257b9cf560d12",
+  "source": "83bef2ad4bdc10113bb9e5ed12c32d92bc1247af",
+  "op": "ADD",
+  "target": "qute-0074",
+  "note": "No existing skill covers Qt wrapper selection in qutebrowser/qt/machinery.py (SelectionInfo, INFO, the USE_*/IS_* globals), so it is added as a new skill; the related skills only cover version checks and QtWebEngine version detection."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-322834d0e6bf17e5661145c9f085b41215c280e8-v488d33dd1b2540b234cbb0468af6b6614941ce8f",
+  "source": "a25e8a09873838ca9efefd36ea8a45170bbeb95c",
+  "op": "UPDATE",
+  "target": "qute-0074",
+  "note": "The newer commit revises the same SelectionInfo procedure: reasons become the SelectionReason enum, the PyQt5/PyQt6 fields become Optional with None defaults, and __str__ omits untried modules, so qute-0074 is updated with the new formats and test expectations."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ebfe9b7aa0c4ba9d451f993e08955004aaec4345-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "75945e68cfeeebb69f29dbfc7013a9de970160d2",
+  "op": "ADD",
+  "target": "qute-0075",
+  "note": "No existing skill covers initializing log state with log.init_log(get_argparser().parse_args([])) in an autouse fixture for the TestQtMessageHandler unit tests."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ebfe9b7aa0c4ba9d451f993e08955004aaec4345-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "e206d346ced90aa4d8d8411baa1f9cc92406f16c",
+  "op": "ADD",
+  "target": "qute-0076",
+  "note": "No existing skill covers normalizing QMessageLogContext fields in qt_message_handler before calling makeRecord, such as using lineno -1 when context.line is None."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ebfe9b7aa0c4ba9d451f993e08955004aaec4345-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "57c8dff396ecff0a05fe55feeaf6330438fdea7c",
+  "op": "ADD",
+  "target": "qute-0077",
+  "note": "No existing skill covers guarding qt_message_handler against a None context.category when deriving the logger name; the related existing skills are about urlutils, config, keyinput and similar areas."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-ebfe9b7aa0c4ba9d451f993e08955004aaec4345-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "67253726fa82471abb0ac4e2e5ae5168b2f6575c",
+  "op": "ADD",
+  "target": "qute-0078",
+  "note": "No existing skill covers the empty-message placeholder or the suppressed_msgs handling in qt_message_handler, or its caplog-based tests with a fake attrs Context."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f91ace96223cac8161c16dd061907e138fe85111-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "3e5b9a4a4aea2e571db4ed5f15f217e99898f01d",
+  "op": "ADD",
+  "target": "qute-0079",
+  "note": "No existing skill covers QtWarningFilter or the hide_qt_warning context manager; the existing log skills only cover hardening qt_message_handler."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f91ace96223cac8161c16dd061907e138fe85111-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "aa4cb2927d054b11821715f5575be55d3d5aab15",
+  "op": "ADD",
+  "target": "qute-0080",
+  "note": "No existing skill covers testing hide_qt_warning by emitting through a Python logger with old-style caplog instead of qWarning; qute-0075 only covers init_log setup for TestQtMessageHandler."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f91ace96223cac8161c16dd061907e138fe85111-v059c6fdc75567943479b23ebca7c07b5e9a7f34c",
+  "source": "1e0fb604ae59366b8576f675537a9d67b2c70c16",
+  "op": "SPECIALIZE",
+  "target": "qute-0043",
+  "note": "Moving shutdown_log into qtlog.py is a narrower case of qute-0043's general procedure for relocating helpers into a dedicated utils module and updating callers without aliases."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-0d2afd58f3d0e34af21cee7d8a3fc9d855594e9f-vnan",
+  "source": "19d31ac201d1762a961e8c2e5ee69032ba3d2fd9",
+  "op": "ADD",
+  "target": "qute-0082",
+  "note": "None of the existing skills covers caching the last-logged repr in a Qt slot to suppress repeated debug messages; the related skills deal with GUIProcess signal wiring, __repr__ construction and moving Qt logging helpers."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+  "source": "7701bf602abaf32f5de0835bbb73b011607a729e",
+  "op": "ADD",
+  "target": "qute-0083",
+  "note": "No existing skill covers adding a new optional flag to an existing registered command, including short-flag derivation, the validation order inside set-cmd-text, and the docs/changelog updates; the related skills handle changing an argument's semantics, changing a command's default behavior, or adding a whole new command that opens a qute:// page."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-50efac08f623644a85441bbe02ab9347d2b71a9d-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+  "source": "711deea8705e14021dc4ddf3c798dbb0656cdc2c",
+  "op": "KEEP",
+  "target": "qute-0021",
+  "note": "Existing skill qute-0021 already covers dark mode blink settings in darkmode.py and qtargs, using a newer approach from 2021: the WebEngineVersions parameter, the Variant enum, and a ban on qtutils.version_check. The new skill comes from an older 2020-10 commit and describes the outdated Version/PYQT_WEBENGINE_VERSION detection, so it is dropped rather than merged."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-2e961080a85d660148937ee8f0f6b3445a8f2c01-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "10cb81e81a3782b56ced3d00d7f5b912841b80a2",
+  "op": "SPECIALIZE",
+  "target": "qute-0021",
+  "note": "Narrower case of the qtargs skill: a config option mapped to a whole flag via the module-level _WEBENGINE_SETTINGS dict, with restart/auto/no-hardware-detection constraints."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-2e961080a85d660148937ee8f0f6b3445a8f2c01-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "source": "e833ee301b0bb96f4a9df28e2605bf4afbc1cca1",
+  "op": "UPDATE",
+  "target": "qute-0044",
+  "note": "The newer commit revises the WebEngineVersions skill: it adds the derived chromium_major field and replaces the startswith('87.') guard in darkmode with chromium_major == 87."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-f8e7fea0becae25ae20606f1422068137189fe9e",
+  "source": "093f07f552b2664492e682e04daf042d1bb1ea59",
+  "op": "EXTEND",
+  "target": "qute-0084",
+  "note": "The 2018 skill is older than qute-0084 and uses the outdated configinit.qt_args approach, so it is folded into the current _WEBENGINE_SETTINGS-based skill, contributing the docs/changelog steps and the parametrized backend/setting/added test pattern."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-7b603dd6bf195e3e723ce08ff64a82b406e3f6b6-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+  "source": "c0be28ebee3e1837aaf3f30ec534ccd6d038f129",
+  "op": "SPECIALIZE",
+  "target": "qute-0025",
+  "note": "A narrower case of the generic qtutils.version_check workaround skill, specific to WebEnginePage overrides; it documents why the default compiled check is kept here and adds webview-specific test conventions."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-fea33d607fde83cf505b228238cf365936437a63-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+  "source": "63d23ca9df95f79b93a6bfe54eb8938ff0309611",
+  "op": "SPECIALIZE",
+  "target": "qute-0025",
+  "note": "This applies the existing compiled=False guidance for runtime bug workarounds to the QtWebEngine JS dialog overrides, adding pitfalls about parallel overrides and the conditionally defined javaScriptPrompt."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-fea33d607fde83cf505b228238cf365936437a63-v9f8e9d96c85c85a605e382f1510bd08563afc566",
+  "source": "56fa5db62ac5f672f17503d4deab1e671d800a2c",
+  "op": "EXTEND",
+  "target": "qute-0024",
+  "note": "This adds the test table organisation, the realistic-version bump practice and the dev-suffix PyQt version case to the existing version_check semantics and test conventions skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "f50a43d71685a04eabe952fac919bfa5059440c8",
+  "op": "SPECIALIZE",
+  "target": "qute-0010",
+  "note": "Renaming a setting while converting bool values via _migrate_renamed_bool over every historic name is a narrower case of the general rename/retype migration skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "f50a43d71685a04eabe952fac919bfa5059440c8",
+  "op": "EXTEND",
+  "target": "qute-0021",
+  "note": "Adds the (Variant, value)-keyed preferredColorScheme mapping, the per-version blink enum values and the end2end checks to the existing qtargs/darkmode skill, using its newer keyword-only darkmode.settings conventions."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-0aa57e4f7243024fa4bba8853306691b5dbd77b3-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "22ba2a5398ccf18398de74e92a3e2333f8e375f7",
+  "op": "SPECIALIZE",
+  "target": "qute-0021",
+  "note": "Detailed procedure for adding a dark-mode Variant/_Definition for a new QtWebEngine release, a narrower case of the general version-dependent qtargs/darkmode skill, aligned with its keyword-only settings signature and switch-name assert."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "8add93f49b01b13bca32f036825cff2ed8fa6ad6",
+  "op": "ADD",
+  "target": "qute-0089",
+  "note": "No existing skill covers the general procedure for adding a caveat or warning to a setting's desc in configdata.yml with AsciiDoc markup and keeping settings.asciidoc in sync, so it is added as a standalone maintenance skill."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "b8db878cbec08f9162fe4fc65c2ee2eb19f27446",
+  "op": "KEEP",
+  "target": "qute-0021",
+  "note": "This 2020 approach (hex PYQT_WEBENGINE_VERSION checks and _darkmode_settings in qtargs.py) was replaced by the newer versions-object and darkmode.py approach documented in qute-0021, which already covers the 5.15.0 smart image-policy warning, mandatory settings and the related tests."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-8cd06741bb56cdca49f5cdc0542da97681154315-v5149fcda2a9a6fe1d35dfed1bade1444a11ef271",
+  "source": "394bfaed6544c952c6b3463751abab3176ad4997",
+  "op": "EXTEND",
+  "target": "qute-0069",
+  "note": "The version-detection parts of this WIP commit are outdated (qute-0044 removed unknown() and the Optional webengine), but its ELF parser robustness rules (mmap fallback, ParseError-only failures, struct-size and BytesIO fuzz tests) are compatible additions to qute-0069."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-99029144b5109bb1b2a53964a7c129e009980cd9-va0fd88aac89cde702ec1ba84877234da33adce8a",
+  "source": "21869d149a361c9fe05dff90593ba18b6e42408a",
+  "op": "ADD",
+  "target": "qute-0090",
+  "note": "No existing skill covers registering a setting as a runtime, per-URL-pattern QWebEngineSettings.WebAttribute in WebEngineSettings._ATTRIBUTES with a try/except fallback for older Qt; qute-0084 covers only the restart-requiring command-line flag path, which this skill keeps as the older-Qt fallback."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-99029144b5109bb1b2a53964a7c129e009980cd9-va0fd88aac89cde702ec1ba84877234da33adce8a",
+  "source": "8cd06741bb56cdca49f5cdc0542da97681154315",
+  "op": "EXTEND",
+  "target": "qute-0088",
+  "note": "Extends the existing darkmode variant procedure with copy_add_setting/copy_replace_setting, None mappings that skip a setting, options feeding several settings, the preferred-color-scheme fallback loop, the qt_66 boundary cases, and the from_api test conventions."
+ },
+ {
+  "task": "instance_qutebrowser__qutebrowser-e15d26630934d0b6415ed2295ac42fd570a57620-va0fd88aac89cde702ec1ba84877234da33adce8a",
+  "source": "fee09462965e8f19f067a467f85b00cd362ddff6",
+  "op": "ADD",
+  "target": "qute-0091",
+  "note": "No existing skill covers custom request headers in the QtWebEngine interceptor (per-resource-type header exemptions, the bytes/case-insensitive header comparison, the check_header end2end conventions); qute-0050 covers only the request filter/blocking API, so this is added as a new skill."
+ }
+]

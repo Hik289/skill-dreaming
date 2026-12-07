@@ -1,0 +1,807 @@
+[
+ {
+  "task": "instance_internetarchive__openlibrary-fad4a40acf5ff5f06cd7441a5c7baf41a7d81fe4-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "1531eabf10568a5303869718feb9ddea8c43605d",
+  "op": "ADD",
+  "target": "open-0001",
+  "note": null
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-fad4a40acf5ff5f06cd7441a5c7baf41a7d81fe4-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "63549edb29235969372b62aa479c410b06acb21d",
+  "op": "ADD",
+  "target": "open-0002",
+  "note": null
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-fad4a40acf5ff5f06cd7441a5c7baf41a7d81fe4-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "79a07e1839b04f1162dff2a61c4d3f4e74e9afc8",
+  "op": "ADD",
+  "target": "open-0003",
+  "note": null
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "2178083cce8636a673a5a5e635102470daac3f48",
+  "op": "ADD",
+  "target": "open-0004",
+  "note": "No existing skill covers the Solr DataProvider abstraction, its provider chain or its factory; the related skills are about urllib-to-requests migration, xauth error handling and MARC bytes handling."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-acdddc590d0b3688f8f6386f43709049622a6e19-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "541ac7af11935b99afac38cfb1480d65592cf8f2",
+  "op": "ADD",
+  "target": "open-0005",
+  "note": "Batch preloading and caching in BetterDataProvider (redirect and edition caches, web.group chunking, raw SQL for editions of works) is not covered by any existing skill, and the only closely related skill is the other new skill, not an existing one."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-5069b09e5f64428dce59b33455c8bb17fe577070-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "source": "2664c035699143ca0ecc79ecdf421cc0b78c7ef9",
+  "op": "ADD",
+  "target": "open-0006",
+  "note": "None of the existing skills cover the CommonExtras base class, the work_id patron tables or the update_work_id merge logic, so this is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-5069b09e5f64428dce59b33455c8bb17fe577070-v8717e18970bcdc4e0d2cea3b1527752b21e74866",
+  "source": "2664c035699143ca0ecc79ecdf421cc0b78c7ef9",
+  "op": "ADD",
+  "target": "open-0007",
+  "note": "None of the existing skills cover registering admin JSON endpoints or resolving redirect chains in the admin plugin, so this is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "3a6c0150ba7ab960fa5ae62354af8c8c28359f44",
+  "op": "ADD",
+  "target": "open-0008",
+  "note": "No existing skill covers adding a field to the Solr work document in update_work.py and reading it back in worksearch get_doc. The related skills cover data provider fetching/preloading and patron work_id tables, which are different procedures."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-de6ae10512f1b5ef585c8341b451bc49c9fd4996-vfa6ff903cb27f336e17654595dd900fa943dcd91",
+  "source": "78c8418b8e88e30153350d1a0ecdbfda2fda7ebb",
+  "op": "ADD",
+  "target": "open-0009",
+  "note": "None of the existing skills covers scripts/partner_batch_imports.py: they deal with MARC binary parsing and the Solr data provider, so partner CSV import filtering and error handling is new knowledge."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-58999808a17a26b387f8237860a7a524d1e2d262-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "0887435acac845e92b4f2410a7170343c240a0cf",
+  "op": "ADD",
+  "target": "open-0010",
+  "note": "Restricting a delegate.page handler in plugins/upstream with per-method @authorized_for usergroup decorators and rendering a Templetor template (escaping `$` as `\\$`) is a different mechanism from open-0007's register_admin_page JSON endpoints under /admin, and no existing skill covers it."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-c12943be1db80cf1114bc267ddf4f9933aca9b28-v2c55207218fb8a0138425cbf7d9675272e240b90",
+  "source": "eddaa125d1ace42805ea1bc32fcd11d8aeff7603",
+  "op": "ADD",
+  "target": "open-0011",
+  "note": "No existing skill covers Dewey Decimal normalization in openlibrary/utils/ddc.py; the related skills deal with MARC binary parsing, patron work_id tables and Solr fields, so this is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-9bdfd29fac883e77dcbc4208cab28c06fd963ab2-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "952de9580fd99caebf5d89575591ef261671c5d2",
+  "op": "ADD",
+  "target": "open-0012",
+  "note": "No existing skill covers adding fielded search prefixes or value transforms in parse_query_fields; open-0008 deals with indexing and reading Solr work fields, not query parsing."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-9bdfd29fac883e77dcbc4208cab28c06fd963ab2-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "952de9580fd99caebf5d89575591ef261671c5d2",
+  "op": "ADD",
+  "target": "open-0013",
+  "note": "open-0011 covers only normalize_ddc's raw-DDC parsing rules, while this skill covers the separate LCC sortable/prefix/range helpers, LCC_PARTS_RE, and the DDC prefix/range helpers used by search, so it is a distinct procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-89e4b4431fe7506c365a6f6eb6f6d048d04c044c-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "64c18604714c0672f272ee1e620ad62e9a248312",
+  "op": "ADD",
+  "target": "open-0014",
+  "note": "No existing skill covers make_work/make_author key handling in addbook.py or the double '/works/' prefix bug in Solr work matching."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-89e4b4431fe7506c365a6f6eb6f6d048d04c044c-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "8aef86c6b90112541f3943b3a2f9dccff930eb93",
+  "op": "ADD",
+  "target": "open-0015",
+  "note": "open-0008 covers indexing a field and reading it in get_doc from XML results, but not the works_by_author fl list, work_object, or the author view template cover fallback, so this is a separate procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "8e964b5479ef863e9e0c5b88a1da20bff7afdee2",
+  "op": "ADD",
+  "target": "open-0016",
+  "note": "None of the existing skills covers mapping archive.org /metadata fields through process_metadata_dict and ia_importapi into import-API edition records: open-0003 is about binary MARC parsing, and open-0004/open-0005 are about Solr data-provider fetching and caching."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7bf3238533070f2d24bafbb26eedf675d51941f6-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "44058e8a195c869fe4339b2317addb0d6ca94528",
+  "op": "ADD",
+  "target": "open-0017",
+  "note": "No existing skill covers computing aggregated numeric or timestamp fields (ebook_count_i, last_modified_i) in the 2012-era build_doc/add_field code with a datetimestr_to_int helper; open-0008 covers string lending fields in the later SolrProcessor/add() code plus search-side consumption, so the two procedures do not overlap."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+  "source": "029f3b73fa0ea1785457f59b8d1c2936905e6247",
+  "op": "ADD",
+  "target": "open-0018",
+  "note": "No existing skill describes how to add a binary MARC parse fixture: the .mrc file in bin_input, the bin_samples entry, the matching bin_expect JSON and the 880 $6 linkage. open-0003 covers bytes-handling implementation and only touches on test data integrity, so this procedure warrants its own skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-9c392b60e2c6fa1d68cb68084b4b4ff04d0cb35c-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+  "source": "0d3072021499ab535bce0908568ca684ed5a7844",
+  "op": "ADD",
+  "target": "open-0019",
+  "note": "No existing skill covers MarcXml root-element normalization: the related skills deal with binary MARC bytes handling, archive.org metadata mapping and binary parse fixtures, so this XML-parser procedure is new."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-111347e9583372e8ef91c82e0612ea437ae3a9c9-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59",
+  "source": "0dc5b20fa186f9714f8a838178597e69f549d026",
+  "op": "ADD",
+  "target": "open-0020",
+  "note": "No existing skill covers how parse.py extracts author, org, event and publisher names (name_from_list, character-level bracket stripping, and 880 linkage via $6 into alternate_names); open-0003 deals with bytes handling and open-0018 only with adding test fixtures, so this procedure gets its own skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e8084193a895d8ee81200f49093389a3887479ce-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "7c858187922e08bd0cb26f84fbf3576838b514a7",
+  "op": "KEEP",
+  "target": "open-0020",
+  "note": "This 2010 approach of calling f.remove_brackets() in the 260 readers is outdated: open-0020 (2023) already covers bracket handling for publisher and place and replaces it with character-level strips, while open-0003 and open-0018 already describe the current pytest-based test_parse and bin_expect golden-file conventions, so the old Python 2 unittest guidance should be dropped."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e8084193a895d8ee81200f49093389a3887479ce-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "d6220f5800aee36ad40ee2ea729803d3cbee3ae7",
+  "op": "ADD",
+  "target": "open-0021",
+  "note": "No existing skill covers adding a fallback MARC tag (264 when 260 is missing), including the requirement to add the tag to the module-level `want` list and to slice the fallback to its first occurrence, so this is a new procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "daa8121e4a2d6d69a2b66c766b861e1330f90762",
+  "op": "UPDATE",
+  "target": "open-0021",
+  "note": "The newer 041 fix covers the same tag-reading procedure, renames `want` to FIELDS_WANTED, and adds read_languages behavior and fixture conventions, so the existing fallback skill is revised."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "d7eaa2097c11a2d50f8297da9a84ed58b2c40f88",
+  "op": "SPECIALIZE",
+  "target": "open-0021",
+  "note": "DNB identifier import is a narrower case of adding a new tag reader to parse.py, specialized with identifier-dict merging and source-name details; the tag list is noted as later renamed to FIELDS_WANTED."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2",
+  "source": "9a2c50c0e5a984b388fdea1b47cafb2cf46fdeca",
+  "op": "ADD",
+  "target": "open-0023",
+  "note": "No existing skill covers view-gated sections or the component_times timing pattern in the My Books Templetor template."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2",
+  "source": "76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "op": "ADD",
+  "target": "open-0024",
+  "note": "open-0010 only covers a temporary admin-only check-in test form, while this skill describes the full reading-goal stack: beta-gated JSON endpoints, @public helpers, modals, lazy-loaded JS and computed progress."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2",
+  "source": "76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "op": "ADD",
+  "target": "open-0025",
+  "note": "open-0006 covers bulk work_id operations on the CommonExtras patron tables, not read/write query classmethods or schema columns for BookshelvesEvents and YearlyReadingGoals."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2",
+  "source": "bd6cae043f83602957088ab635f785ad33a5ec00",
+  "op": "ADD",
+  "target": "open-0026",
+  "note": "No existing skill describes creating a new core table model with schema.sql DDL and SQLite-backed tests in test_db.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-91efee627df01e32007abf2d6ebf73f9d9053076-vbee42ad1b72fb23c6a1c874868a720b370983ed2",
+  "source": "faf27ac4bd2d801d74cd5f21dfc4fd806c499465",
+  "op": "ADD",
+  "target": "open-0027",
+  "note": "No existing skill covers client-side DOM updates in the check-ins JS after a reading goal is submitted."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7edd1ef09d91fe0b435707633c5cc9af41dedddf-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "b21848ce3f4903e9addb0328e8d42c3e499d7deb",
+  "op": "ADD",
+  "target": "open-0028",
+  "note": "No existing skill covers filtering fake-work (edition-key) docs out of the works_autocomplete Solr results; open-0014 deals only with make_work key prefixing in /books/add."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7edd1ef09d91fe0b435707633c5cc9af41dedddf-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "1d2cbffd8cbda42d71d50a045a8d2b9ebfe1f781",
+  "op": "ADD",
+  "target": "open-0029",
+  "note": "No existing skill describes moving delegate.page handlers into a new worksearch module and registering it through worksearch/code.py setup()."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7edd1ef09d91fe0b435707633c5cc9af41dedddf-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "8786db57f1bdd0fd71dda3e044c96bd39bb30e98",
+  "op": "ADD",
+  "target": "open-0030",
+  "note": "No existing skill covers the autocomplete DB fallback that uses as_fake_solr_record() for OLIDs Solr has not indexed yet."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-757fcf46c70530739c150c57b37d6375f155dc97-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "fe796aa9b5cc43a5e6301b29e98aa28075a1ea6c",
+  "op": "ADD",
+  "target": "open-0031",
+  "note": "No existing skill covers the add_book import matching flow (load, editions_matched, isbns_from_record, author handling, try_merge) or the mock_site 'isbn_' query support, because the related skills deal only with MARC parsing and archive.org metadata mapping."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-757fcf46c70530739c150c57b37d6375f155dc97-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "fe796aa9b5cc43a5e6301b29e98aa28075a1ea6c",
+  "op": "ADD",
+  "target": "open-0032",
+  "note": "No existing skill covers the catalog/merge scoring functions (build_marc, build_titles, compare_authors, attempt_merge thresholds) or the deprecation of the duplicate amazon.py functions."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-ba3abfb6af6e722185d3715929ab0f3e5a134eed-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "2edaf7283cf5d934e0d60aac0cc89eff7ceb6e43",
+  "op": "ADD",
+  "target": "open-0033",
+  "note": "No existing skill covers pre-import validation rules in validate_record, the utils predicates or their exception classes; open-0031 is about ISBN/author matching and mock_site behaviour, which is a different procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-ba3abfb6af6e722185d3715929ab0f3e5a134eed-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "b97194c25b3926860e2c227bbae7521f4a2557a4",
+  "op": "ADD",
+  "target": "open-0034",
+  "note": "open-0009 covers CSV filtering in scripts/partner_batch_imports.py, while this skill covers the record mapping and source_records/SKU format in scripts/promise_batch_imports.py, which nothing existing describes."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-c8996ecc40803b9155935fd7ff3b8e7be6c1437c-ve8fc82d8aae8463b752a211156c5b7b59f349237",
+  "source": "f0341c0ba81c790241b782f5103ce5c9a6edf8e3",
+  "op": "UPDATE",
+  "target": "open-0033",
+  "note": "The new commit revises open-0033's validate_record procedure: it removes the override argument and the importapi 'override-validation' parameter, moves required fields into get_missing_fields, introduces EARLIEST_PUBLISH_YEAR, and skips validation only for promise items."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-30bc73a1395fba2300087c7f307e54bb5372b60a-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "55a0a2bb2461fc114c22b9aa3717d298482d928a",
+  "op": "ADD",
+  "target": "open-0035",
+  "note": "No existing skill covers the coverstore redirect of archived cover ID ranges to archive.org items: the related skills deal with author-works cover fields, IA metadata import, and reading goals."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7c8dc180281491ccaa1b4b43518506323750d1e4-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+  "source": "d710c1213b790a62e95e729480f7103ad57afb3c",
+  "op": "ADD",
+  "target": "open-0036",
+  "note": "None of the related skills covers ruff/pre-commit lint configuration, because they deal with MARC parsing, merge scoring and import validation, so this maintenance skill is added as new."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-1be7de788a444f6255e89c10ef6aa608550604a8-v29f82c9cf21d57b242f8d8b0e541525d259e2d63",
+  "source": "757fcf46c70530739c150c57b37d6375f155dc97",
+  "op": "UPDATE",
+  "target": "open-0032",
+  "note": "The 2023 change renamed merge_marc.build_marc to catalog.utils.expand_record and extended its behaviour, so open-0032's build_marc sections are revised while its still-valid scoring and deprecation knowledge is kept."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "d42c481c1f5df84aca9353ab81e9c35a28c2d067",
+  "op": "EXTEND",
+  "target": "open-0034",
+  "note": "The new skill is the older (2022-11) original version of the promise batch script; its CLI, fetching and Batch-queuing steps extend open-0034's mapping skill, and the newer per-item source_records format is kept."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-8a9d9d323dfcf2a5b4f38d70b1108b030b20ebf3-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "3f7db6bbbcc7c418b3db72d157c6aed1d45b2ccf",
+  "op": "ADD",
+  "target": "open-0037",
+  "note": "The ISBNdb bulk importer brings new procedure that no existing skill covers: the providers/ module layout, Biblio mapping with ACTIVE_FIELDS, the staged status in Batch.add_items, resume-state handling, nonbook filtering and its tests; open-0009 covers only BWB CSV filtering and open-0034 covers only promise-item mapping."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-c4eebe6677acc4629cb541a98d5e91311444f5d4-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "84cc4ed5697b83a849e9106a09bfed501169cc20",
+  "op": "ADD",
+  "target": "open-0038",
+  "note": "No existing skill covers how Edition.from_isbn() resolves ISBNs: the OL lookup, the staged/pending import_item fallback with amazon:/idb: ia_id prefixes, and the removed Amazon fallback. open-0037 only covers staging such rows."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-c4eebe6677acc4629cb541a98d5e91311444f5d4-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "dca6a0441a1fc87e8dda65e25217d469cd6a5a84",
+  "op": "SPECIALIZE",
+  "target": "open-0025",
+  "note": "This is a narrower case of open-0025's core-model classmethod pattern: an ImportItem delete helper with a `_test` dry run, plus its SQLite test conventions in test_imports.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-c4eebe6677acc4629cb541a98d5e91311444f5d4-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "dca6a0441a1fc87e8dda65e25217d469cd6a5a84",
+  "op": "ADD",
+  "target": "open-0040",
+  "note": "No existing skill covers the generic resumable maintenance-script pattern: ConfigParser config, a state file with start_line, an error log and dry-run handling. The existing importer skills only cover partner-specific load_state/import.log flows."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-fdbc0d8f418333c7e575c40b661b582c301ef7ac-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "e02cd624fbb345c7f1583bd0abeabef3856c9c1d",
+  "op": "ADD",
+  "target": "open-0041",
+  "note": "No existing skill covers stripping '????' placeholder values (publishers, authors, publish_date) from parsed editions in the importapi POST handler; this is the most recent and most complete version of that procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-fdbc0d8f418333c7e575c40b661b582c301ef7ac-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "bfc8ef97975e63754c87b81c6bbba56c63ff44b2",
+  "op": "ADD",
+  "target": "open-0042",
+  "note": "No existing skill describes the importapi sentinel-override mechanism for publishers and authors, and no existing skill can be targeted for it; it overlaps heavily with new skill 0 and should be merged with it later."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "b92e90583354d2a1404e9cf616cdda5f639ead4c",
+  "op": "ADD",
+  "target": "open-0043",
+  "note": "No existing skill covers converting Python 2 implicit relative imports in openlibrary/core; open-0031 only mentions this in passing for add_book."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "1ee839e53ebd07251ebbe63cf7e2077c16593e3c",
+  "op": "ADD",
+  "target": "open-0044",
+  "note": "No existing skill covers seed helper methods on ListMixin in openlibrary/core/lists/model.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "c90683504b31922e459a77a6bfab78d5e0c1526d",
+  "op": "ADD",
+  "target": "open-0045",
+  "note": "No existing skill covers the Seed model's characterization tests or their py3 xfail gating."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "4c567722757ed53fa61ef5dbe372a774a42e644c",
+  "op": "ADD",
+  "target": "open-0046",
+  "note": "No existing skill covers cache.memoize on model methods or the matching MemcacheInvalidater finders in olbase/events.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "6d178dfb61a9ae1960373431be53ecfc8761998c",
+  "op": "ADD",
+  "target": "open-0047",
+  "note": "No existing skill covers parsing parent keys with a regex in core models, or the related MockSite tests in core/tests/test_models.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798a582540019363d14b2090755cc7b89a350788-v430f20c722405e462d9ef44dee7d34c41e76fe7a",
+  "source": "1321b0012a5336ee8e176374d210609db0ec74cf",
+  "op": "ADD",
+  "target": "open-0048",
+  "note": "No existing skill covers computing list aggregate properties from seed_summary or avoiding document loads through doc['key']."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-308a35d6999427c02b1dbf5211c033ad3b352556-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "8b50277712e6d33da668ce2b4e6991c62341c040",
+  "op": "UPDATE",
+  "target": "open-0045",
+  "note": "The 2022 refactor revises the same Seed procedure and tests that open-0045 characterizes: functools.cached_property, _solrdata removed, web.storage test values, type derived from the document. The updated skill folds in the API and template consumer updates."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "e7e8aa5b8c0ece18c1d789f73b1f52bb5bfb2798",
+  "op": "ADD",
+  "target": "open-0049",
+  "note": "None of the existing skills covers the Solr indexing pipeline or how to remove an option across update_work, solr_updater, the solr_builder scripts and the docker-compose EXTRA_OPTS, so this is new knowledge."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-25858f9f0c165df25742acf8309ce909773f0cdd-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "20cb18ccb5e4dfbe5220f58e2eeca2bb0e195f95",
+  "op": "ADD",
+  "target": "open-0050",
+  "note": "No existing skill covers RetryStrategy or solr_update POST retry and error handling; open-0001 and open-0002 deal with requests-based calls without retries, and open-0017 only mentions the old sleep loop in passing."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-25858f9f0c165df25742acf8309ce909773f0cdd-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "20cb18ccb5e4dfbe5220f58e2eeca2bb0e195f95",
+  "op": "ADD",
+  "target": "open-0051",
+  "note": "No existing skill documents the autouse no_sleep/no_requests fixtures or the monkeytime fixture for time-dependent tests."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-b4f7c185ae5f1824ac7f3a18e8adf6a4b468459c-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "0b2e93f2d150770f6ecbfd1931ef56ad876d2c4c",
+  "op": "ADD",
+  "target": "open-0052",
+  "note": "No existing skill covers the SolrUpdateRequest dataclass (its __add__, keys field, and per-type updaters) or the rename procedure; the related skills cover the data provider, removing parameters, and retry logic, though their older `solr_update(list-of-requests)` in update_work.py is now `solr_update(SolrUpdateRequest)` in openlibrary/solr/utils.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-6fdbbeee4c0a7e976ff3e46fb1d36f4eb110c428-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "4c49f8481985e3791ae3c55558b09b48f2ba1ec0",
+  "op": "ADD",
+  "target": "open-0053",
+  "note": "No existing skill covers seed input normalization in the lists JSON API (process_seeds, create and add/remove flows), so it is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-6fdbbeee4c0a7e976ff3e46fb1d36f4eb110c428-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "e964210cfeae1b2c49b27ade36b71bfd5fddce4c",
+  "op": "ADD",
+  "target": "open-0054",
+  "note": "No existing skill covers list export formats (get_export_list, get_exports, the export templates); open-0045 only touches the seed_count gate in exports.html, so this is a distinct procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-6afdb09df692223c3a31df65cfa92f15e5614c01-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "37bb3c905b6dca246f8289ec9f2970dfc4941c71",
+  "op": "ADD",
+  "target": "open-0055",
+  "note": "No existing skill covers FnToCLI's internal type-to-argparse mapping, docstring parsing, or its tests; the related skills only use FnToCLI(main).run() as a CLI entrypoint or deal with Solr option removal."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "d4f13f055acd2633ce5153b1116c82b9a0fe08c9",
+  "op": "EXTEND",
+  "target": "open-0038",
+  "note": "Adds the to_isbn_13 None guard and the return-None failure convention to the existing from_isbn skill; both are compatible with it."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-5de7de19211e71b29b2f2ba3b1dff2fe065d660f-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "d4dc16434f2aa0f67f4059b6748060d2080fb338",
+  "op": "KEEP",
+  "target": "open-0038",
+  "note": "The newer open-0038 already describes deriving isbn10 from the normalized isbn13 and the None result for 979 prefixes, and it replaces the old loop with fetch_book_from_ol, so the 2020 loop-shadowing details are obsolete."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-d8162c226a9d576f094dc1830c4c1ffd0be2dd17-v76304ecdb3a5954fcf13feb710e8c40fcf24b73c",
+  "source": "5f7d8d190e2f0d837545e582fd5db99aae51a979",
+  "op": "UPDATE",
+  "target": "open-0038",
+  "note": "The 2024-04 ASIN change revises open-0038's Edition.from_isbn resolution (import_first_staged replaces the raw SQL query, the Amazon fallback is restored via get_amazon_metadata) and extends it across the route, affiliate server and validation stages; open-0033's needs_isbn_and_lacks_one rule now also exempts amazon:B source records."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-123e6e5e1c85b9c07d1e98f70bfc480bc8016890-v2733ff199fb72f0d033a30dc62cb0a4742e3a7f4",
+  "source": "7f69396a6f903330d4a70dbb06b778f380b4ea26",
+  "op": "ADD",
+  "target": "open-0056",
+  "note": "No existing skill covers JSON serialization of affiliate-server queue items or the Status endpoint; open-0038 only mentions the related test in passing."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-123e6e5e1c85b9c07d1e98f70bfc480bc8016890-v2733ff199fb72f0d033a30dc62cb0a4742e3a7f4",
+  "source": "115079a6a07b6341bb487f954e50384273b56a98",
+  "op": "ADD",
+  "target": "open-0057",
+  "note": "No existing skill documents the Priority/PrioritizedISBN ordering design and module placement, so it is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-123e6e5e1c85b9c07d1e98f70bfc480bc8016890-v2733ff199fb72f0d033a30dc62cb0a4742e3a7f4",
+  "source": "2f590171b1d95cc124c44fb6ec647c85f1ca9581",
+  "op": "EXTEND",
+  "target": "open-0038",
+  "note": "The PR #8690 flow (vendors client, high_priority queueing and polling, the 'amz' staged batch, books_json/dynlinks) adds compatible detail to the same from_isbn -> affiliate server path. Where later 2024-04 changes revised it (ASIN queue item, isbn13-or-asin cache key), the extension notes the change."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "aafc87d725b5d8c4055fe99de22e950e8d7afb6d",
+  "op": "ADD",
+  "target": "open-0058",
+  "note": "No existing skill covers author_dates_match, pick_first_date or flip_name in catalog.utils, nor their pytest conventions such as the `is False` identity check."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "f6a69b699f404702a779095d6c9084ae29e8cd70",
+  "op": "SUPERSEDE",
+  "target": "open-0032",
+  "note": "PR #8296 (2023-12) is newer than both sources of open-0032; it deletes the catalog.merge package and moves expand_record, build_titles, the scorers and threshold_match into catalog/add_book/match.py, which makes open-0032's merge_marc/catalog.utils layout obsolete."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-f343c08f89c772f7ba6c0246f384b9e6c3dc0add-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "53d376b148897466bb86d5accb51912bbbe9a8ed",
+  "op": "SPECIALIZE",
+  "target": "open-0031",
+  "note": "Narrower, current detail of the author-matching step (import_author/find_entity) that is covered broadly by the add_book import skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-f343c08f89c772f7ba6c0246f384b9e6c3dc0add-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "53d376b148897466bb86d5accb51912bbbe9a8ed",
+  "op": "SPECIALIZE",
+  "target": "open-0031",
+  "note": "A specific instance of the parent's rule that mock_site search behaviour must mirror the live site, applied here to the `~` ILIKE emulation."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-f343c08f89c772f7ba6c0246f384b9e6c3dc0add-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "0d13e6b4bf80bced6c0946b969b9a1b6963f6bce",
+  "op": "ADD",
+  "target": "open-0062",
+  "note": "No existing skill covers removing honorifics from author names in build_query."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-f343c08f89c772f7ba6c0246f384b9e6c3dc0add-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "dbc4fd846540e48dfb85701d43c25fe326652f4d",
+  "op": "ADD",
+  "target": "open-0063",
+  "note": "No existing skill covers the BookByline macro, the template helpers, or byline author dates."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798055d1a19b8fa0983153b709f460be97e33064-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "ff81f927a1096e9b4773914b0de4c967e30872d8",
+  "op": "KEEP",
+  "target": "open-0037",
+  "note": "The cover mapping, the BASE_SE_URL/IMAGE_REL constants and the dry-run state-file fix are folded into the Standard Ebooks specialization of open-0037 created for new skill 1."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798055d1a19b8fa0983153b709f460be97e33064-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "a8e46e3af041ba824c32833165815c9af7cc35c4",
+  "op": "SPECIALIZE",
+  "target": "open-0037",
+  "note": "No existing skill covers the Standard Ebooks feed importer. It is a narrower feed-based case of the generic partner Batch importer, so the latest change is merged with the earlier two into one specialized skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-798055d1a19b8fa0983153b709f460be97e33064-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "bea487ca1576bdfda8a67d4ab89040f4f65bb390",
+  "op": "KEEP",
+  "target": "open-0037",
+  "note": "The original job creation (feed fetch, incremental modified-since, FnToCLI, batch naming) is folded into the Standard Ebooks specialization of open-0037, with the later json.dumps and dry-run changes recorded as history."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-62d2243131a9c7e6aee00d1e9c5660fd5b594e89-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "1fb416b6eaff826911c4296b8165ca8cce985dd0",
+  "op": "ADD",
+  "target": "open-0065",
+  "note": "No existing skill covers the end-to-end path for adding a per-work reading-log aggregate to Solr (schema, solr_types, data_provider getter, the build_data2 solr-next merge, solr_builder cache, dump table and Jenkinsfile), so it is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-62d2243131a9c7e6aee00d1e9c5660fd5b594e89-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "02199063eb314826a617553a195e59db1083afe6",
+  "op": "ADD",
+  "target": "open-0066",
+  "note": "The existing data-provider skills are 2014-era and do not cover the ratings-to-Solr pipeline (managed-schema, the types_generator OVERRIDES, Ratings.work_ratings_summary_from_counts, the LocalPostgresDataProvider cache, the FakeDataProvider test override and the solr_builder dump import), so it is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-a7b7dc5735a1b3a9824376b1b469b556dd413981-va4315b5dc369c1ef66ae22f9ae4267aa3114e1b3",
+  "source": "72321288ea790a3ace9e36f1c05b68c93f7eec43",
+  "op": "ADD",
+  "target": "open-0067",
+  "note": "Luqum tree-based field rewriting in WorkSearchScheme (query_utils.py, works.py) is a different mechanism from open-0012's regex/ALL_FIELDS parse_query_fields in code.py, and no existing skill covers it."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-a7b7dc5735a1b3a9824376b1b469b556dd413981-va4315b5dc369c1ef66ae22f9ae4267aa3114e1b3",
+  "source": "72321288ea790a3ace9e36f1c05b68c93f7eec43",
+  "op": "ADD",
+  "target": "open-0068",
+  "note": "Folding an edition property into a work field through EditionSolrBuilder/WorkSolrBuilder in openlibrary/solr/updater is not covered: open-0008 targets the old SolrProcessor in update_work.py and open-0065 targets DataProvider aggregates."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-b112069e31e0553b2d374abb5f9c5e05e8f3dbbe-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "2858ee24373828329bf194d8d9e4d5856e752919",
+  "op": "UPDATE",
+  "target": "open-0038",
+  "note": "PR #8903 revises the from_isbn/ASIN pipeline: it renames from_isbn's keyword, the helpers and PrioritizedISBN, adds stage_import, and adds add_book ASIN matching and supplementing, so the existing skill is updated in place."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-b112069e31e0553b2d374abb5f9c5e05e8f3dbbe-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "67cead875e5b8bc3a464ea567058268158155484",
+  "op": "EXTEND",
+  "target": "open-0034",
+  "note": "PR #8516 adds the batch_import flow, the JIT bulk_mark_pending helper and the is_isbn_13 identifier helper to the existing promise batch import skill without contradicting it."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "b112069e31e0553b2d374abb5f9c5e05e8f3dbbe",
+  "op": "ADD",
+  "target": "open-0069",
+  "note": "No existing skill covers the pydantic-based import_validator models (CompleteBookPlus and StrongIdentifierBookPlus) used by /api/import; open-0033 only covers validate_record and the rules inside add_book.load()."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "b112069e31e0553b2d374abb5f9c5e05e8f3dbbe",
+  "op": "UPDATE",
+  "target": "open-0034",
+  "note": "PR #9587 revises this skill: it replaces the '????' placeholders for authors and publish_date with empty values, adds staging and completeness metrics for incomplete records, and moves BookWorm supplementation into importapi parse_data, which also makes stage 5 of open-0038 (supplementation in load()) outdated."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "91d419e98f6c423907eeab29db69a904e309c5b7",
+  "op": "ADD",
+  "target": "open-0070",
+  "note": "No existing skill covers the affiliate server's daemon lookup thread lifecycle or its health status; this change (2023-03) predates open-0056 and open-0057, which later made the queue a PriorityQueue of serializable items and replaced the raw Status queue list with to_dict()."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-1894cb48d6e7fb498295a5d3ed0596f6f603b784-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "7491c1cbd7d9c00a87a64a02159f58634c7f6bc3",
+  "op": "EXTEND",
+  "target": "open-0033",
+  "note": "The still-valid part of the first overwrite commit, threading from_marc_record from ia_import through load_book into load() with defaulted kwargs, extends the skill on how the import API calls load(); its in-place overwrite_if_rev1_promise_item mechanics were replaced by the later load_data commit, so they are not carried over."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-1894cb48d6e7fb498295a5d3ed0596f6f603b784-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "a8818674e002bc19157b22de419e127592c89e5e",
+  "op": "ADD",
+  "target": "open-0071",
+  "note": "No existing skill covers the should_overwrite_promise_item check, the load_data existing_edition overwrite path, or its reply and save conventions, so this later and current version is added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "77c16d530b4d5c0f33d68bead2c6b329aee9b996",
+  "op": "ADD",
+  "target": "open-0072",
+  "note": "No existing skill covers parsing, storing, converting or rendering edition tables of contents, so this TOC model and its test conventions are added as a new skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "source": "80f511d3344a1f9743ff6efb0a2bdf0051529e3a",
+  "op": "ADD",
+  "target": "open-0073",
+  "note": "No existing skill covers TocEntry fields or the TOC macro and styles (open-0063 only covers BookByline, which this skill calls); it is added, but its Edition.get_table_of_contents details predate the later refactor in PR #9910, described by new skill 0, and should be read alongside that skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-09865f5fb549694d969f0a8e49b9d204ef1853ca-ve8c8d62a2b60610a3c4631f5f23ed866bada9818",
+  "source": "782c1c703abf0033f3fa86a6e87c8b76e8e0bbca",
+  "op": "ADD",
+  "target": "open-0074",
+  "note": "None of the existing skills covers JSON serialization of web/infogami Nothing placeholders with NothingEncoder, because all three related skills deal with import pipelines."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-4a5d2a7d24c9e4c11d3069220c0685b736d5ecde-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "1426c387aa4de12119422f8acbd9741964d7a009",
+  "op": "ADD",
+  "target": "open-0075",
+  "note": "No existing skill covers Wikidata entity fetching, its Postgres cache and TTL policy, or the Author model and template hooks. The related skills cover reading goals, generic DB table models and promise imports, which are different procedures."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-3aeec6afed9198d734b7ee1293f03ca94ff970e1-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "3d008cb228c3d03b8abb235a754549eee3e81d04",
+  "op": "EXTEND",
+  "target": "open-0075",
+  "note": "Adds the get_wikipedia_link sitelinks accessor, its infobox rendering, the messages.pot upkeep and the tuple-asserting tests to the existing Wikidata entity skill, which already lists adding accessors as part of its scope."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-3aeec6afed9198d734b7ee1293f03ca94ff970e1-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "4a5d2a7d24c9e4c11d3069220c0685b736d5ecde",
+  "op": "SPECIALIZE",
+  "target": "open-0075",
+  "note": "Statement-driven social profile links (SOCIAL_PROFILES, get_statement_values, get_profiles_to_render) are a narrower case of the general Wikidata entity accessor and infobox skill."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-6a117fab6c963b74dc1ba907d838e74f76d34a4b-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "19efe55dbb2894a467d0e83f811331eef42fb5c5",
+  "op": "ADD",
+  "target": "open-0077",
+  "note": "None of the related skills (promise batch import mapping, Standard Ebooks OPDS import, Wikidata cache access) covers adding identifier entries to the author/edition identifiers.yml config files, so this is a new procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e010b2a13697de70170033902ba2e27a1e1acbe9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "c506c1b0b678892af5cb22c1c1dbc35d96787a0a",
+  "op": "SPECIALIZE",
+  "target": "open-0066",
+  "note": "A narrower case of adding an externally sourced work-level Solr field: the value is read from a downloaded SQLite dump through a utils module and a CLI flag, not through a DataProvider getter."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e010b2a13697de70170033902ba2e27a1e1acbe9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "c506c1b0b678892af5cb22c1c1dbc35d96787a0a",
+  "op": "UPDATE",
+  "target": "open-0055",
+  "note": "This revises the same FnToCLI skill: Path joins the simple types, list[X] now passes 'type', `X | None` is treated as optional, and parse_args(args) plus run() return values are now covered."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e010b2a13697de70170033902ba2e27a1e1acbe9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "fae5a4487261e4d8a5033c3456d9cfca215285df",
+  "op": "ADD",
+  "target": "open-0079",
+  "note": "No existing skill covers registering an indexed field as queryable and sortable in WorkSearchScheme (all_fields plus the sorts dict); open-0012 targets the older code.py ALL_FIELDS with value transforms."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-e010b2a13697de70170033902ba2e27a1e1acbe9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "f5b195bd3fb95a290e9fd24d3f29f4ce78f299b8",
+  "op": "ADD",
+  "target": "open-0080",
+  "note": "No existing skill covers adding an edition-derived field through EditionSolrBuilder, build_edition_data and build_data2 aggregation; open-0008 is a lending-specific legacy flow and open-0065/0066 handle external aggregate data via DataProvider."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-f3b26c2c0721f8713353fe4b341230332e30008d-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "ba4cc879d5b841b7302aa276ef375a2f88c21456",
+  "op": "ADD",
+  "target": "open-0081",
+  "note": "No existing skill mentions the SUSPECT_PUBLICATION_DATES or SOURCE_RECORDS_REQUIRING_DATE_SCRUTINY constants, and open-0033 covers validate_record rules rather than this literal-string placeholder-date list, so this is new standalone knowledge."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-9cd47f4dc21e273320d9e30d889c864f8cb20ccf-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "91831753a4898d335f8be931042d84ba9b518651",
+  "op": "ADD",
+  "target": "open-0082",
+  "note": "None of the related skills covers routing outbound `requests` calls through the configured HTTP proxy with `setup_requests()` and an import-time `setup()` in a module, so this is new knowledge."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-11838fad1028672eb975c79d8984f03348500173-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f",
+  "op": "ADD",
+  "target": "open-0083",
+  "note": "No existing skill covers the shared MarcFieldBase/MarcBinary/MarcXml interface (read_fields, get_fields, get_control, get_linkage), which removed build_fields, all_fields, decode_field and remove_brackets; those removals make parts of open-0003 and open-0021 stale, but both skills are broader in scope and stay as they are."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-11838fad1028672eb975c79d8984f03348500173-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f",
+  "op": "UPDATE",
+  "target": "open-0018",
+  "note": "This is the same fixture-adding procedure, revised by PR #7652: expect files are no longer a `{}` placeholder, a missing file fails via pytest.fail with JSON to review, XML pairing is covered, and the exact comparison and message conventions are added."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-3f580a5f244c299d936d73d9e327ba873b6401d9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "dc35977560ae0ca752eda36017769fdd82f15daa",
+  "op": "SUPERSEDE",
+  "target": "open-0028",
+  "note": "The 2023-07 change replaces the old 2018 inline list-comprehension filter in addbook.py with an overridable doc_filter hook in worksearch/autocomplete.py, so the old skill's paths and approach are outdated."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-3f580a5f244c299d936d73d9e327ba873b6401d9-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "442fc23414220ae12250aa081afcb62b333c5566",
+  "op": "ADD",
+  "target": "open-0085",
+  "note": "No existing skill covers configuring autocomplete subclass attributes or the conditional per-subclass sort parameter; open-0029 covers relocating handlers, not tuning their Solr params."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-427f1f4eddfc54735ca451779d4f95bf683d1b0e-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "586df31dacf2de447bb6f15a1cd15552a698beb9",
+  "op": "EXTEND",
+  "target": "open-0067",
+  "note": "The new skill adds compatible edition-query value-rewriting steps and the test_works.py q_to_solr_params test conventions to the existing luqum field-rewriting skill for works.py."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-08ac40d050a64e1d2646ece4959af0c42bf6b7b5-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "11838fad1028672eb975c79d8984f03348500173",
+  "op": "UPDATE",
+  "target": "open-0020",
+  "note": "The 2025 change revises the same author-parsing procedure in open-0020: it removes read_contributions, swaps the original-script and romanized names, adds the strip_trailing_dot flag, and restores fuller_name from $q, so the existing skill is revised while keeping its still-valid bracket and linkage details."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-2fe532a33635aab7a9bfea5d977f6a72b280a30c-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "b9c720ff193016e03f42349b555ccd13bb4c6699",
+  "op": "ADD",
+  "target": "open-0086",
+  "note": "No existing skill covers the vendors.py -> add_book import direction, the clean_amazon_metadata_for_load field filtering, or the edition auto-creation path in price_api, so this is added; it comes from a 2018 PR, so its details of how _get_amazon_metadata builds the dict may predate the affiliate-server client described in open-0038."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6",
+  "source": "fa0b04b2b84f577a2dbe805b15ef1af932408bd1",
+  "op": "ADD",
+  "target": "open-0087",
+  "note": "No existing skill covers adding an @jsonapi GET method to a delegate.page handler in openlibrary/plugins/openlibrary/api.py; open-0065 only mentions that work_bookshelves.GET was later refactored to return json.dumps({'counts': Bookshelves.get_work_summary(work_id)}), and because that 2023 change is newer than this 2020 source, readers should prefer reusing get_work_summary over the inline PRESET_BOOKSHELVES_JSON mapping described here."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7f7e53aa4cf74a4f8549a5bcd4810c527e2f6d7e-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "3e18ea8aebedcfb622656639a80082ac75dfec22",
+  "op": "ADD",
+  "target": "open-0088",
+  "note": "No existing skill covers keeping site-dependent examples out of `>>>` doctests in catalog utils docstrings, or the ThreadedDict 'site' AttributeError this causes in CI."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-7f7e53aa4cf74a4f8549a5bcd4810c527e2f6d7e-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "e3f92ef33168abd484a1ed4b898aeb2ee5ec1a59",
+  "op": "ADD",
+  "target": "open-0089",
+  "note": "No existing skill covers maintaining the get_marc21_language map in plugins/upstream/utils.py; the MARC parser skill only mentions lang_map in read_languages, which is a different procedure."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-c05ccf2cd8baa81609434e0e35c4a63bc0da5a25-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "8780881fba3ea810655f7cc7e5b6a6d23940f3d8",
+  "op": "ADD",
+  "target": "open-0090",
+  "note": "None of the existing skills covers Infobase type definitions, the languages.page seed data, deprecated-language filtering in get_languages, or the language view template; the related skills deal with My Books templates and Wikidata, so this is new knowledge."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-43f9e7e0d56a4f1d487533543c17040a029ac501-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "1894cb48d6e7fb498295a5d3ed0596f6f603b784",
+  "op": "UPDATE",
+  "target": "open-0059",
+  "note": "The new change revises open-0059's matching flow: it removes find_exact_match, renames find_enriched_match to find_threshold_match, returns None instead of False, and counts work authors through Edition.get_authors; the rest of open-0059's scorer and normalization knowledge stays valid."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-d40ec88713dc95ea791b252f92d2f7b75e107440-v13642507b4fc1f8d234172bf8129942da2c2ca26",
+  "source": "9cd47f4dc21e273320d9e30d889c864f8cb20ccf",
+  "op": "ADD",
+  "target": "open-0091",
+  "note": "Silently filtering the 'cover' field of an import record in load_data() through process_cover_url and ALLOWED_COVER_HOSTS is a distinct procedure: open-0033 covers validation rules that raise exceptions to reject records, and open-0071 covers the edition create/overwrite path, so neither covers this."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-8a5a63af6e0be406aa6c8c9b6d5f28b2f1b6af5a-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "6da514eb45ee58cc003d850ac322ec20969ddc80",
+  "op": "ADD",
+  "target": "open-0092",
+  "note": "None of the existing skills covers the prod monitoring service jobs (monitor.py, utils.sh, limit_server, bash_run) or their test conventions."
+ },
+ {
+  "task": "instance_internetarchive__openlibrary-8a5a63af6e0be406aa6c8c9b6d5f28b2f1b6af5a-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "source": "6da514eb45ee58cc003d850ac322ec20969ddc80",
+  "op": "ADD",
+  "target": "open-0093",
+  "note": "No existing skill covers adding a locally built production compose service with mirror build args and the deploy.sh copy/build steps; the related skills are about import scripts and the Solr pipeline."
+ }
+]

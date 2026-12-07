@@ -21,6 +21,7 @@ runs/
 runs_fix/
 logs/
 data/
+!swebench_pro_python/data/
 skill_cache/
 verified_pool*/
 miniagent/pro_related_nogold*/

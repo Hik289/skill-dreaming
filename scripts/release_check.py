@@ -23,6 +23,9 @@ PATTERNS = {
     'url_credentials': re.compile(r'https?://[^/@\s\x22\\]+:[^/@\s\x22\\]+@'),
     'concrete_model_id': re.compile(r'\b(?:claude[-_/]?)?(?:opus|sonnet|haiku)[\s_./-]*(?:\d[\d\s_.-]*)\b', re.I),
 }
+MODEL_DISPLAY_NAME = re.compile(r'\b(?:Opus|Sonnet|Haiku) \d+(?:\.\d+)?\b')
+UPSTREAM_DATA = 'swebench_pro_python/data/'
+UPSTREAM_TEXT_PATTERNS = {'personal_path', 'private_endpoint'}
 
 
 def public_files(staged=False):
@@ -60,9 +63,14 @@ def check(paths, forbidden=(), code_only=False):
             issues.append({'file': relative, 'line': 0, 'kind': 'unexpected_binary'})
             continue
         count += 1
+        upstream = relative_path.as_posix().startswith(UPSTREAM_DATA)
+        markdown = path.suffix.lower() == '.md'
         for number, line in enumerate(source.splitlines(), 1):
             for name, pattern in PATTERNS.items():
-                if pattern.search(line):
+                if upstream and name in UPSTREAM_TEXT_PATTERNS:
+                    continue
+                text = MODEL_DISPLAY_NAME.sub('', line) if markdown and name == 'concrete_model_id' else line
+                if pattern.search(text):
                     issues.append({'file': relative, 'line': number, 'kind': name})
             for word in forbidden:
                 if word.casefold() in line.casefold():

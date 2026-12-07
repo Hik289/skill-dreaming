@@ -82,6 +82,40 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn('url_credentials', [issue['kind'] for issue in result['issues']])
             self.assertNotIn('password', str(result))
 
+    def test_markdown_may_name_a_model_but_not_give_its_id(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            display, model_id = 'Op' + 'us 5.5', 'claude-' + 'op' + 'us-5-5'
+            named, identified, code = root / 'README.md', root / 'NOTES.md', root / 'settings.py'
+            named.write_text('Results with ' + display + '.\n')
+            identified.write_text('model=' + model_id + '\n')
+            code.write_text('label = "' + display + '"\n')
+            with patch.object(release_check, 'ROOT', root):
+                self.assertTrue(release_check.check([named])['passed'])
+                self.assertEqual([issue['kind'] for issue in release_check.check([identified])['issues']],
+                                 ['concrete_model_id'])
+                self.assertIn('concrete_model_id', [issue['kind'] for issue in release_check.check([code])['issues']])
+
+    def test_benchmark_data_may_keep_upstream_urls_and_paths(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            text = ('{"skill": "tests pass solr_base_url=http://local' + 'host:8983/solr and read /ho'
+                    + 'me/user/.ansible.cfg"}\n')
+            token = '{"note": "' + 'gh' + 'p_' + 'a' * 36 + '"}\n'
+            upstream = root / 'swebench_pro_python' / 'data' / 'skills.json'
+            other = root / 'swebench_pro_python' / 'notes.json'
+            leaked = root / 'swebench_pro_python' / 'data' / 'leaked.json'
+            upstream.parent.mkdir(parents=True)
+            upstream.write_text(text)
+            other.write_text(text)
+            leaked.write_text(token)
+            with patch.object(release_check, 'ROOT', root):
+                self.assertTrue(release_check.check([upstream])['passed'])
+                self.assertEqual(sorted(issue['kind'] for issue in release_check.check([other])['issues']),
+                                 ['personal_path', 'private_endpoint'])
+                self.assertEqual([issue['kind'] for issue in release_check.check([leaked])['issues']],
+                                 ['provider_token'])
+
     def test_chronological_retrieval_rejects_unknown_same_and_future_evidence(self):
         with tempfile.TemporaryDirectory() as root:
             store = SkillStore(root)

@@ -154,8 +154,10 @@ python miniagent/rebuild_a2_driver.py --method a2 --ids_file ./workspace/pro_tar
 
 The driver writes `miniagent/rebuild_preds_a2_local.jsonl`. Evaluate Pro predictions with its official Pro harness; the bundled `verified_eval*.py` wrappers are Verified-specific and must not evaluate Pro. The Pro evaluator and exact historical Pro assets are not included.
 
+The 93.0% result on all 266 Python tasks of SWE-bench Pro comes from a separate runner with its own prompt, clean-container checks, review, six attempts per arm and a judge. Its code, inputs, grading and per-task results are in [`swebench_pro_python/`](../swebench_pro_python/README.md).
+
 ## Historical Utilities and Missing Components
 
 `scripts/legacy/` preserves the supplied pool builders, record analyzers, diagnostic scripts, and rerun utilities. They operate on historical file naming conventions, often relative to the current working directory. Several require `methods`, `sd_swebench_adapter`, or `sd_v2`, which were absent from the supplied package. Pool builders look for the `methods` adapter under the configured benchmark root's `adapter` directory. They are not advertised as standalone supported commands.
 
-The core now includes configurable hybrid retrieval and a verified, bounded-repair learning workflow. It does not reconstruct the historical experiment-specific best-of-K runner, official Trace2Skill implementation, or missing author adapters. Local approximations must not be reported as official reproductions. Runtime outputs, datasets, prebuilt pools, and result reports must remain local and are not part of this source distribution.
+The core now includes configurable hybrid retrieval and a verified, bounded-repair learning workflow. It does not reconstruct the historical experiment-specific best-of-K runner, official Trace2Skill implementation, or missing author adapters. Local approximations must not be reported as official reproductions. Apart from the released inputs and results under `swebench_pro_python/data/`, runtime outputs, datasets, prebuilt pools, and result reports must remain local and are not part of this source distribution.
